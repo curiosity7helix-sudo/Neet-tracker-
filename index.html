@@ -1,0 +1,4592 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEET Tracker" />
+  <title>NEET 2027 Tracker — v8.1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M20 34h8l4-10 6 20 4-10h4' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f766e'/%3E%3Cpath d='M42 96h26l12-30 20 60 14-30h24' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-alt: #edf3f1;
+      --text: #102a27;
+      --muted: #526b67;
+      --border: #d5e2df;
+      --primary: #0f766e;
+      --primary-dark: #0b5a54;
+      --bio: #16a34a;
+      --bio-bg: #e9f9ef;
+      --chem: #d97706;
+      --chem-bg: #fef4e6;
+      --phy: #2563eb;
+      --phy-bg: #ebf2ff;
+      --weak: #b91c1c;
+      --weak-bg: #fee2e2;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(16, 42, 39, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1414;
+      --surface: #132020;
+      --surface-alt: #1b2c2b;
+      --text: #e6f2f0;
+      --muted: #94b0ac;
+      --border: #253b3a;
+      --primary: #14b8a6;
+      --primary-dark: #2dd4bf;
+      --bio-bg: #123322;
+      --chem-bg: #362511;
+      --phy-bg: #142642;
+      --weak: #fca5a5;
+      --weak-bg: #3f1818;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark .tabs { background: #172626; }
+    body.dark .tab-btn.active { background: #213635; color: #5eead4; }
+    body.dark .btn-install { background: #183634; border-color: #26524f; color: #5eead4; }
+    body.dark .btn-install:hover { background: #1f4441; }
+    body.dark .goal-box { background: #112928; border-color: #1e4745; }
+    body.dark .goal-head { color: #5eead4; }
+    body.dark .bar-track { background: #223534; }
+    body.dark .stat-box.streak-box { background: #2e1f12; border-color: #5c3718; }
+    body.dark .stat-box.streak-box .stat-num { color: #fb923c; }
+    body.dark .tag-Biology { color: #86efac; }
+    body.dark .tag-Chemistry { color: #fcd34d; }
+    body.dark .tag-Physics { color: #93c5fd; }
+    body.dark .tag-Study { background: #122d3d; color: #7dd3fc; }
+    body.dark .subj-pill.active[data-subj="Biology"],
+    body.dark .nb-subj-pill.active[data-subj="Biology"],
+    body.dark .dl-subj-pill.active[data-subj="Biology"] { color: #86efac; }
+    body.dark .subj-pill.active[data-subj="Chemistry"],
+    body.dark .nb-subj-pill.active[data-subj="Chemistry"],
+    body.dark .dl-subj-pill.active[data-subj="Chemistry"] { color: #fcd34d; }
+    body.dark .subj-pill.active[data-subj="Physics"],
+    body.dark .nb-subj-pill.active[data-subj="Physics"],
+    body.dark .dl-subj-pill.active[data-subj="Physics"] { color: #93c5fd; }
+    body.dark input[type="number"],
+    body.dark input[type="text"],
+    body.dark input[type="date"],
+    body.dark input[type="time"],
+    body.dark select { background: #0f1b1b; color: var(--text); }
+    body.dark .btn-log-block { background: #183634; border-color: #26524f; color: #5eead4; }
+    body.dark .btn-primary,
+    body.dark .btn-small,
+    body.dark .btn-timer-start { color: #06211f; }
+    body.dark .reminder-banner { background: #3b2a0c; border-color: #d97706; color: #fde68a; }
+
+    /* Deadline Target Dark Mode Overrides */
+    body.dark .dl-pill-done { background: #123322; color: #86efac; }
+    body.dark .dl-pill-partial { background: #362511; color: #fcd34d; }
+    body.dark .dl-pill-overdue { background: #3f1818; color: #fca5a5; }
+    body.dark .dl-pill-today { background: #431a0d; color: #fdba74; }
+    body.dark .dl-pill-active { background: #112928; color: #5eead4; }
+    body.dark .dl-pill-upcoming { background: #1b2c2b; color: #94b0ac; }
+    body.dark .dl-rev-tag { background: #2d1e46; color: #d8b4fe; }
+    body.dark .dl-status-btn.st-pending { background: #132020; border-color: #2d4745; color: #cbd5e1; }
+    body.dark .dl-status-btn.st-partial { background: #362511; border-color: #b45309; color: #fcd34d; }
+    body.dark .dl-status-btn.st-done { background: #123322; border-color: #15803d; color: #86efac; }
+    body.dark .dl-card.st-done-card { background: #10261e; }
+    body.dark .dl-card.st-partial-card { background: #251e13; }
+    body.dark .dl-active-box { background: #112928; border-color: #1e4745; }
+    body.dark .plan-strip { background: #112928; border-color: #1e4745; color: #94b0ac; }
+    body.dark .plan-break-line { color: #94b0ac; border-color: #253b3a; }
+    body.dark .plan-reward-card { background: #2b200d; border-color: #784c14; }
+    body.dark .plan-reward-card.unlocked { background: #10291c; border-color: #15803d; }
+    body.dark .reward-pill.locked { background: #422c0c; color: #fcd34d; }
+    body.dark .reward-pill.unlocked { background: #143620; color: #86efac; }
+
+    .btn-theme {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-theme:hover { background: var(--surface-alt); }
+
+    /* 720 Readiness Graph ("Kitne Paani Mein Hu?") */
+    .readiness-card {
+      border-width: 2px;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .readiness-card.zone-red {
+      border-color: #ef4444;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 65%);
+    }
+
+    .readiness-card.zone-amber {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 65%);
+    }
+
+    .readiness-card.zone-green {
+      border-color: #16a34a;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 65%);
+    }
+
+    body.dark .readiness-card.zone-red { background: linear-gradient(180deg, #2b1214 0%, #132020 75%); }
+    body.dark .readiness-card.zone-amber { background: linear-gradient(180deg, #2b200d 0%, #132020 75%); }
+    body.dark .readiness-card.zone-green { background: linear-gradient(180deg, #0f2918 0%, #132020 75%); }
+
+    .readiness-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .meter-tower {
+      width: 44px;
+      height: 152px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .meter-fill {
+      width: 100%;
+      height: 0%;
+      background: #ef4444;
+      border-radius: 12px 12px 0 0;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    .meter-tick {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(16, 42, 39, 0.25);
+      pointer-events: none;
+    }
+
+    body.dark .meter-tick { border-top-color: rgba(255, 255, 255, 0.2); }
+
+    .readiness-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .readiness-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .readiness-score {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #dc2626;
+    }
+
+    .readiness-card.zone-amber .readiness-score { color: #d97706; }
+    .readiness-card.zone-green .readiness-score { color: #16a34a; }
+    body.dark .readiness-card.zone-red .readiness-score { color: #f87171; }
+    body.dark .readiness-card.zone-amber .readiness-score { color: #fbbf24; }
+    body.dark .readiness-card.zone-green .readiness-score { color: #4ade80; }
+
+    .readiness-outof {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .readiness-gap {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .readiness-alert {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      line-height: 1.35;
+    }
+
+    .zone-red .readiness-alert { background: #fee2e2; color: #991b1b; }
+    .zone-amber .readiness-alert { background: #fef3c7; color: #92400e; }
+    .zone-green .readiness-alert { background: #dcfce7; color: #166534; }
+    body.dark .zone-red .readiness-alert { background: #451a1a; color: #fecaca; }
+    body.dark .zone-amber .readiness-alert { background: #422c0c; color: #fde68a; }
+    body.dark .zone-green .readiness-alert { background: #143620; color: #bbf7d0; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .pillar-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .pillar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      gap: 4px;
+    }
+
+    .pillar-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(16, 42, 39, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    body.dark .pillar-track { background: rgba(255, 255, 255, 0.12); }
+
+    .pillar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.4s ease, background 0.3s ease;
+    }
+
+    /* Book Targets Card */
+    .book-item {
+      background: var(--surface-alt);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .book-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .book-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .book-stats {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .book-quick-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .book-quick-btn:hover { background: #dff2ef; color: var(--primary-dark); }
+    body.dark .book-quick-btn:hover { background: #1f4441; color: #5eead4; }
+
+    .book-target-input {
+      width: 78px !important;
+      padding: 4px 8px !important;
+      font-size: 0.76rem !important;
+      border-radius: 8px !important;
+    }
+
+    /* Weekly 7-Day Progress Chart */
+    .chart-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .chart-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chart-mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    body.dark .chart-mode-btn.active { color: #06211f; }
+
+    .week-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 150px;
+      padding-top: 22px;
+      position: relative;
+    }
+
+    .week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .week-val {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 14px;
+    }
+
+    .week-bar-wrap {
+      width: 100%;
+      max-width: 34px;
+      height: 92px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .week-bar-fill {
+      width: 100%;
+      background: var(--primary);
+      border-radius: 8px 8px 0 0;
+      transition: height 0.3s ease;
+      min-height: 0;
+    }
+
+    .week-col.is-today .week-bar-fill {
+      background: #f59e0b;
+    }
+
+    .week-day {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .week-col.is-today .week-day {
+      color: var(--primary);
+    }
+
+    .week-caption {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px 14px 56px;
+    }
+
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Reminder Banner */
+    .reminder-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .reminder-banner.show {
+      display: flex;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-install {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #dff2ef;
+      border: 1px solid #b5ded8;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-install:hover {
+      background: #ccebe6;
+    }
+
+    /* Tab Bar (5 tabs) */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: #e4edea;
+      padding: 5px;
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 9px 3px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.18;
+      min-width: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(16, 42, 39, 0.08);
+    }
+
+    .tab-pill {
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--weak-bg);
+      color: var(--weak);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Countdown Card */
+    .countdown-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .countdown-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .countdown-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .exam-date-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 11px 6px;
+      text-align: center;
+    }
+
+    .time-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .date-editor {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .date-editor.open {
+      display: flex;
+    }
+
+    .date-editor input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-note {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      margin-top: 10px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .stat-box.streak-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+
+    .stat-box.streak-box .stat-num {
+      color: #c2410c;
+    }
+
+    .stat-num {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* 14-Hour Goal Progress */
+    .goal-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+    }
+
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    /* Subject Progress Bars */
+    .subjects {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .subj-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .subj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #e6eeec;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-bio { background: var(--bio); }
+    .bar-chem { background: var(--chem); }
+    .bar-phy { background: var(--phy); }
+    .bar-total { background: var(--primary); }
+
+    /* Pomodoro Timer */
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      padding: 10px 0 12px;
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-timer-start {
+      padding: 11px 10px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-timer-start:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-timer-sec {
+      padding: 11px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-timer-sec:hover {
+      background: #dfeae7;
+    }
+
+    /* 14-Hour Study Plan */
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .plan-item.done {
+      opacity: 0.68;
+    }
+
+    .plan-item.done .plan-title {
+      text-decoration: line-through;
+    }
+
+    .plan-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .plan-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .plan-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .plan-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .btn-log-block {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #b5ded8;
+      background: #dff2ef;
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-log-block:hover {
+      background: #ccebe6;
+    }
+
+    .plan-strip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f0fdfa;
+      border: 1px dashed #99f6e4;
+      border-radius: 10px;
+      padding: 8px 11px;
+      line-height: 1.4;
+    }
+
+    .plan-break-line {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 3px 10px;
+      border-left: 2px dashed var(--border);
+      margin-left: 10px;
+    }
+
+    .plan-reward-card {
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .plan-reward-card.unlocked {
+      background: #f0fdf4;
+      border: 1.5px solid #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+
+    .plan-reward-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reward-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .reward-pill.locked {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .reward-pill.unlocked {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Reminders */
+    .notif-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notif-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rem-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .rem-time {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+    }
+
+    .rem-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Forms */
+    .subj-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .subj-pill,
+    .nb-subj-pill,
+    .dl-subj-pill {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subj-pill.active[data-subj="Biology"],
+    .nb-subj-pill.active[data-subj="Biology"],
+    .dl-subj-pill.active[data-subj="Biology"] {
+      background: var(--bio-bg);
+      border-color: var(--bio);
+      color: #166534;
+    }
+
+    .subj-pill.active[data-subj="Chemistry"],
+    .nb-subj-pill.active[data-subj="Chemistry"],
+    .dl-subj-pill.active[data-subj="Chemistry"] {
+      background: var(--chem-bg);
+      border-color: var(--chem);
+      color: #92400e;
+    }
+
+    .subj-pill.active[data-subj="Physics"],
+    .nb-subj-pill.active[data-subj="Physics"],
+    .dl-subj-pill.active[data-subj="Physics"] {
+      background: var(--phy-bg);
+      border-color: var(--phy);
+      color: #1e40af;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="time"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-adds {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-btn,
+    .study-quick-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover,
+    .study-quick-btn:hover {
+      background: #dfeae7;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #dfeae7;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-small:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Recent Logs */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .log-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-Biology { background: var(--bio-bg); color: #166534; }
+    .tag-Chemistry { background: var(--chem-bg); color: #92400e; }
+    .tag-Physics { background: var(--phy-bg); color: #1e40af; }
+    .tag-Study { background: #e0f2fe; color: #075985; }
+
+    .log-q {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .log-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-del:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    /* Mistake Notebook & Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .filter-chip,
+    .ncert-filter-chip,
+    .dl-subj-chip,
+    .dl-filter-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active,
+    .ncert-filter-chip.active,
+    .dl-subj-chip.active,
+    .dl-filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    body.dark .filter-chip.active,
+    body.dark .ncert-filter-chip.active,
+    body.dark .dl-subj-chip.active,
+    body.dark .dl-filter-chip.active {
+      color: #06211f;
+    }
+
+    /* Deadline Target Specific Styles */
+    .dl-active-box {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: background 0.15s ease;
+    }
+
+    .dl-card.subj-Chemistry { border-left-color: var(--chem); }
+    .dl-card.subj-Physics { border-left-color: var(--phy); }
+    .dl-card.subj-Biology { border-left-color: var(--bio); }
+    .dl-card.st-done-card { background: var(--bio-bg); }
+    .dl-card.st-partial-card { background: var(--chem-bg); }
+
+    .dl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dl-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .dl-date-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .dl-rev-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .dl-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dl-pill-done { background: #dcfce7; color: #166534; }
+    .dl-pill-partial { background: #fef3c7; color: #92400e; }
+    .dl-pill-overdue { background: #fee2e2; color: #b91c1c; }
+    .dl-pill-today { background: #ffedd5; color: #c2410c; }
+    .dl-pill-active { background: #ccfbf1; color: #0f766e; }
+    .dl-pill-upcoming { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+    .dl-name {
+      font-size: 0.91rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .dl-card.st-done-card .dl-name {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .dl-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .dl-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .dl-status-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dl-status-btn.st-pending {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .dl-status-btn.st-partial {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .dl-status-btn.st-done {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    .chapter-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chapter-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chapter-box.subj-Biology { border-left: 5px solid var(--bio); }
+    .chapter-box.subj-Chemistry { border-left: 5px solid var(--chem); }
+    .chapter-box.subj-Physics { border-left: 5px solid var(--phy); }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .chapter-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .weak-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--weak);
+      background: var(--weak-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .weak-count.all-clear {
+      background: var(--bio-bg);
+      color: #166534;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .topic-item.revised {
+      opacity: 0.65;
+    }
+
+    .topic-item.revised .topic-text {
+      text-decoration: line-through;
+    }
+
+    .topic-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topic-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-text {
+      font-size: 0.87rem;
+      word-break: break-word;
+    }
+
+    .topic-add-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .topic-add-form input {
+      padding: 9px 11px;
+      font-size: 0.86rem;
+    }
+
+    /* Mock Test Tab */
+    .live-total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .live-total-val {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .mock-item {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .mock-date {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mock-score-big {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .mock-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mock-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* NCERT Syllabus Tab */
+    .ncert-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .ncert-row.done-all {
+      background: var(--bio-bg);
+    }
+
+    .ncert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ncert-name {
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .ncert-checks {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ncert-check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .ncert-check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 39, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-left: 18px;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #102a27;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 440px) {
+      .time-val { font-size: 1.32rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .tab-btn { font-size: 0.65rem; padding: 8px 2px; flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="reminder-banner" id="reminderBanner" role="alert">
+      <span id="reminderBannerText">Time to study!</span>
+      <button type="button" class="btn-small" id="dismissBannerBtn">OK</button>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </div>
+        <div>
+          <h1>NEET Tracker</h1>
+          <p>v8.1 • 8 AM–2 AM Routine &amp; Deadline Target</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-theme" id="themeToggleBtn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+        <button type="button" class="btn-install" id="openInstallBtn">Home Screen &amp; Backup</button>
+      </div>
+    </header>
+
+    <!-- 1. COUNTDOWN (always visible) -->
+    <section class="card countdown-card" aria-label="NEET Countdown">
+      <div class="countdown-top">
+        <div>
+          <div class="countdown-label">Time Left for NEET UG</div>
+          <div class="exam-date-text" id="examDateDisplay">Sunday, 2 May 2027</div>
+        </div>
+        <button class="btn-ghost" type="button" id="toggleDateBtn">Change Date</button>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-val" id="cdDays">--</div>
+          <div class="time-unit">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdHours">--</div>
+          <div class="time-unit">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdMins">--</div>
+          <div class="time-unit">Mins</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdSecs">--</div>
+          <div class="time-unit">Secs</div>
+        </div>
+      </div>
+
+      <div class="date-editor" id="dateEditor">
+        <input type="date" id="examDateInput" aria-label="Target NEET exam date" />
+        <button class="btn-white" type="button" id="saveDateBtn">Save Date</button>
+      </div>
+
+      <p class="exam-note" id="examNote">
+        Default date is tentative (first Sunday of May 2027). Update it once NTA confirms the official date.
+      </p>
+    </section>
+
+    <!-- TAB SWITCHER (5 TABS) -->
+    <nav class="tabs" aria-label="App sections">
+      <button type="button" class="tab-btn active" data-tab="tracker">Tracker</button>
+      <button type="button" class="tab-btn" data-tab="deadlines">
+        <span>Deadline Target</span>
+        <span class="tab-pill" id="navDeadlineBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="notebook">
+        <span>Mistake Notebook</span>
+        <span class="tab-pill" id="navWeakBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="mocks">Mock Tests</button>
+      <button type="button" class="tab-btn" data-tab="ncert">NCERT</button>
+    </nav>
+
+    <!-- TAB 1: TRACKER -->
+    <div class="tab-panel active" id="panel-tracker">
+      <!-- 720 TARGET READINESS GRAPH ("KITNE PAANI MEIN HU?") -->
+      <section class="card readiness-card zone-red" id="readinessCard" aria-label="720 Marks Readiness Graph">
+        <div class="card-title">
+          <span>Kitne Paani Mein Hu? (720 Graph)</span>
+          <span class="tag" id="readinessZoneTag" style="background:#fee2e2;color:#991b1b;">RED ZONE</span>
+        </div>
+
+        <div class="readiness-hero">
+          <div class="meter-tower" aria-hidden="true">
+            <div class="meter-tick" style="bottom:75%;" title="540"></div>
+            <div class="meter-tick" style="bottom:50%;" title="360"></div>
+            <div class="meter-tick" style="bottom:25%;" title="180"></div>
+            <div class="meter-fill" id="readinessMeterFill"></div>
+          </div>
+
+          <div class="readiness-info">
+            <div class="readiness-score-row">
+              <span class="readiness-score" id="readinessScore">0</span>
+              <span class="readiness-outof">/ 720 Target</span>
+            </div>
+            <div class="readiness-gap" id="readinessGap">720 se abhi 720 marks niche ho</div>
+            <div class="readiness-alert" id="readinessAlert">
+              Slots tick karo aur questions solve karo — tabhi ye graph RED se GREEN hoga!
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted);" id="readinessFormulaNote">
+              Weightage-based: Chapter marks unlock directly (Bio 360 + Chem 180 + Phy 180 = 720). Read 40% • PYQs 30% • Revised 30%
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-box">
+            <div class="pillar-meta">
+              <span>14h Slots Today</span>
+              <span id="pilSlotsVal">0%</span>
+            </div>
+            <div class="pillar-track"><div class="pillar-fill" id="pilSlotsBar"></div></div>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-meta">
+              <span>Books Target</span>
+              <span id="pilBooksVal">0%</span>
+            </div>
+            <div class="pillar-track"><div class="pillar-fill" id="pilBooksBar"></div></div>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-meta">
+              <span>NCERT Syllabus</span>
+              <span id="pilNcertVal">0%</span>
+            </div>
+            <div class="pillar-track"><div class="pillar-fill" id="pilNcertBar"></div></div>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-meta">
+              <span>Mocks &amp; Accuracy</span>
+              <span id="pilMockVal">0%</span>
+            </div>
+            <div class="pillar-track"><div class="pillar-fill" id="pilMockBar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARY & 14-HOUR GOAL -->
+      <section class="card" aria-label="Practice Summary">
+        <div class="card-title">
+          <span>Your Record</span>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:600;" id="todayDateLabel">Today</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statToday">0</div>
+            <div class="stat-label">Today Qs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">Total Qs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statAccuracy">--</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statHoursToday">0h</div>
+            <div class="stat-label">Today Hours</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statHoursTotal">0h</div>
+            <div class="stat-label">Total Hours</div>
+          </div>
+          <div class="stat-box streak-box">
+            <div class="stat-num" id="statStreak">0 🔥</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+
+        <div class="goal-box">
+          <div class="goal-head">
+            <span>Daily 14-Hour Study Goal</span>
+            <span id="goalProgressText">0h / 14h (0%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-total" id="goalBar"></div></div>
+        </div>
+
+        <div class="subjects">
+          <div class="subj-row">
+            <div class="subj-meta">
+              <span>Biology</span>
+              <span id="bioCount">0 Qs</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-bio" id="bioBar"></div></div>
+          </div>
+          <div class="subj-row">
+            <div class="subj-meta">
+              <span>Chemistry</span>
+              <span id="chemCount">0 Qs</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-chem" id="chemBar"></div></div>
+          </div>
+          <div class="subj-row">
+            <div class="subj-meta">
+              <span>Physics</span>
+              <span id="phyCount">0 Qs</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-phy" id="phyBar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEKLY 7-DAY PROGRESS CHART -->
+      <section class="card" aria-label="Weekly Progress Chart">
+        <div class="card-title">
+          <span>Last 7 Days Progress</span>
+          <div class="chart-toggle" role="group" aria-label="Chart metric">
+            <button type="button" class="chart-mode-btn active" data-mode="hours">Hours</button>
+            <button type="button" class="chart-mode-btn" data-mode="questions">Questions</button>
+          </div>
+        </div>
+        <div class="week-chart" id="weekChart"></div>
+        <div class="week-caption">
+          <span id="weekTotalLabel">7-day total: 0h</span>
+          <span id="weekGoalHint">Target: 14h / day (Today highlighted)</span>
+        </div>
+      </section>
+
+      <!-- POMODORO / FOCUS TIMER -->
+      <section class="card" aria-label="Study Timer">
+        <div class="card-title">
+          <span>Study Focus Timer</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:600;" id="timerStatus">Ready</span>
+        </div>
+
+        <div class="timer-presets" role="group" aria-label="Timer presets">
+          <button type="button" class="preset-btn" data-mins="5">5m Break</button>
+          <button type="button" class="preset-btn" data-mins="25">25m</button>
+          <button type="button" class="preset-btn active" data-mins="50">50m</button>
+          <button type="button" class="preset-btn" data-mins="60">60m</button>
+          <button type="button" class="preset-btn" data-mins="90">90m</button>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">50:00</div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn-timer-start" id="timerStartBtn">Start</button>
+          <button type="button" class="btn-timer-sec" id="timerResetBtn">Reset</button>
+          <button type="button" class="btn-timer-sec" id="timerSaveBtn">Save Time</button>
+        </div>
+      </section>
+
+      <!-- 14-HOUR DAILY STUDY PLAN -->
+      <section class="card" aria-label="14 Hour Daily Study Plan">
+        <div class="card-title">
+          <span>14-Hour Daily Study Plan (8 AM – 2 AM)</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:0.76rem;color:var(--primary);font-weight:700;" id="planProgressLabel">0 / 14 hrs done</span>
+            <button type="button" class="btn-log-block" id="resetPlanBtn" title="Uncheck today's slots">Reset Today</button>
+          </div>
+        </div>
+        <div class="plan-strip" style="margin-bottom:10px;">
+          ☀️ <strong>8:00 – 9:00 AM:</strong> Wake up (slippers + warm water), fresh up, room reset &amp; 3 daily targets
+        </div>
+        <div class="plan-list" id="planList"></div>
+        <div class="plan-strip" style="margin-top:10px;">
+          🌙 <strong>1:00 – 2:00 AM:</strong> Buffer &amp; phone-free wind-down &bull; <strong>2:00 – 8:00 AM:</strong> 6h Actual Sleep
+        </div>
+      </section>
+
+      <!-- QUESTION BOOKS TARGET -->
+      <section class="card" aria-label="Question Books Target">
+        <div class="card-title">
+          <span>Question Books Target</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:600;">Updates 720 graph live</span>
+        </div>
+        <div class="log-list" id="booksList"></div>
+      </section>
+
+      <!-- STUDY REMINDERS & NOTIFICATIONS -->
+      <section class="card" aria-label="Study Reminders">
+        <div class="card-title">
+          <span>Study Reminders</span>
+          <button type="button" class="btn-small" id="testNotifBtn">Test Alert</button>
+        </div>
+
+        <div class="notif-bar">
+          <span class="notif-status" id="notifStatusText">Notifications: checking...</span>
+          <button type="button" class="btn-small" id="enableNotifBtn">Enable Notifications</button>
+        </div>
+
+        <div class="log-list" id="reminderList" style="margin-bottom:12px;"></div>
+
+        <form id="reminderForm">
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="remTime">Reminder Time *</label>
+              <input type="time" id="remTime" required />
+            </div>
+            <div>
+              <label class="field-label" for="remLabel">Reminder Message *</label>
+              <input type="text" id="remLabel" maxlength="70" placeholder="e.g. Physics Numericals Slot" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Add Reminder</button>
+        </form>
+      </section>
+
+      <!-- LOG STUDY HOURS -->
+      <section class="card" aria-label="Log Study Hours">
+        <div class="card-title"><span>Log Study Time Manually</span></div>
+        <form id="studyForm">
+          <div class="quick-adds">
+            <button type="button" class="study-quick-btn" data-mins="30">+30m</button>
+            <button type="button" class="study-quick-btn" data-mins="60">+1 hr</button>
+            <button type="button" class="study-quick-btn" data-mins="120">+2 hrs</button>
+            <button type="button" class="study-quick-btn" data-mins="180">+3 hrs</button>
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="studyHours">Hours</label>
+              <input type="number" id="studyHours" min="0" max="24" placeholder="e.g. 2" />
+            </div>
+            <div>
+              <label class="field-label" for="studyMins">Minutes</label>
+              <input type="number" id="studyMins" min="0" max="59" placeholder="e.g. 30" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="studyNote">What did you study? (optional)</label>
+            <input type="text" id="studyNote" maxlength="80" placeholder="e.g. NCERT Biology Revision" />
+          </div>
+          <button class="btn-primary" type="submit">Save Study Time</button>
+        </form>
+      </section>
+
+      <!-- LOG PRACTICE FORM -->
+      <section class="card" aria-label="Log Practice">
+        <div class="card-title"><span>Log Questions Practiced</span></div>
+
+        <form id="logForm">
+          <div class="subj-pills" role="group" aria-label="Select subject">
+            <button type="button" class="subj-pill active" data-subj="Biology">Biology</button>
+            <button type="button" class="subj-pill" data-subj="Chemistry">Chemistry</button>
+            <button type="button" class="subj-pill" data-subj="Physics">Physics</button>
+          </div>
+
+          <div class="quick-adds">
+            <button type="button" class="quick-btn" data-add="10">+10</button>
+            <button type="button" class="quick-btn" data-add="25">+25</button>
+            <button type="button" class="quick-btn" data-add="50">+50</button>
+            <button type="button" class="quick-btn" data-add="90">+90</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="qCount">Questions Solved *</label>
+              <input type="number" id="qCount" min="1" max="1000" placeholder="e.g. 50" required />
+            </div>
+            <div>
+              <label class="field-label" for="qCorrect">Correct (optional)</label>
+              <input type="number" id="qCorrect" min="0" max="1000" placeholder="e.g. 42" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="qTopic">Chapter / Note (optional)</label>
+            <input type="text" id="qTopic" maxlength="80" placeholder="e.g. Human Physiology PYQs" />
+          </div>
+
+          <button class="btn-primary" type="submit">Save Practice Entry</button>
+        </form>
+      </section>
+
+      <!-- RECENT LOGS -->
+      <section class="card" aria-label="Recent Practice Logs">
+        <div class="card-title">
+          <span>Recent Activity Log</span>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:600;" id="logCountLabel">0 entries</span>
+        </div>
+        <div class="log-list" id="logList">
+          <div class="empty-state">No practice logged yet. Add your first session above!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: DEADLINE TARGET (NEW IN v8) -->
+    <div class="tab-panel" id="panel-deadlines">
+      <!-- 1. Overall Deadline Progress Card -->
+      <section class="card" aria-label="Jan-Feb Deadline Progress">
+        <div class="card-title">
+          <span>Jan–Feb Deadline Target (PW Prachand)</span>
+          <span class="tag tag-Study" id="dlOverallPctPill">0% Done</span>
+        </div>
+        <div class="bar-track" style="height:10px;margin-bottom:12px;">
+          <div class="bar-fill bar-total" id="dlOverallBar"></div>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="dlChemStat">0 / 30</div>
+            <div class="stat-label" id="dlChemSub">Chemistry (1:05 PM)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="dlPhyStat">0 / 34</div>
+            <div class="stat-label" id="dlPhySub">Physics (4:25 PM)</div>
+          </div>
+          <div class="stat-box streak-box">
+            <div class="stat-num" id="dlDaysLeft">--</div>
+            <div class="stat-label">Days to 28 Feb</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Today's Active Targets Card -->
+      <section class="card" aria-label="Today's Active Targets">
+        <div class="card-title">
+          <span id="dlActiveHeading">Today's Active Targets</span>
+          <span style="font-size:0.74rem;color:var(--primary);font-weight:700;" id="dlActiveDateTag">--</span>
+        </div>
+        <div class="dl-active-box" id="dlActiveList"></div>
+      </section>
+
+      <!-- 3. Chapter Deadline Tracker Card -->
+      <section class="card" aria-label="Chapter Deadline Tracker">
+        <div class="card-title">
+          <span>Chapter Deadlines</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:600;" id="dlShowingLabel">Showing 64</span>
+        </div>
+
+        <!-- Subject Filter Row -->
+        <div class="filter-row" role="group" aria-label="Deadline subject filter" style="margin-bottom:8px;">
+          <button type="button" class="dl-subj-chip active" data-subj="Both">Both</button>
+          <button type="button" class="dl-subj-chip" data-subj="Chemistry">Chemistry (1:05 PM)</button>
+          <button type="button" class="dl-subj-chip" data-subj="Physics">Physics (4:25 PM)</button>
+        </div>
+
+        <!-- Secondary Filter Chips -->
+        <div class="filter-row" role="group" aria-label="Deadline secondary filter" style="margin-bottom:10px;">
+          <button type="button" class="dl-filter-chip active" data-filter="All">All</button>
+          <button type="button" class="dl-filter-chip" data-filter="Jan">January</button>
+          <button type="button" class="dl-filter-chip" data-filter="Feb">February</button>
+          <button type="button" class="dl-filter-chip" data-filter="Pending">Pending</button>
+          <button type="button" class="dl-filter-chip" data-filter="Partial">70% Done</button>
+          <button type="button" class="dl-filter-chip" data-filter="Done">Completed</button>
+          <button type="button" class="dl-filter-chip" data-filter="Overdue">Overdue</button>
+        </div>
+
+        <!-- Search Input -->
+        <div style="margin-bottom:12px;">
+          <input type="text" id="dlSearch" placeholder="Search chapter or note..." aria-label="Search deadline chapter or note" />
+        </div>
+
+        <!-- Chapters List -->
+        <div class="log-list" id="dlList"></div>
+
+        <!-- Add Custom Deadline Target Form -->
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:10px;">Add Custom Deadline Target</div>
+          <form id="dlCustomForm">
+            <div class="subj-pills" role="group" aria-label="Custom deadline subject">
+              <button type="button" class="dl-subj-pill" data-subj="Biology">Biology</button>
+              <button type="button" class="dl-subj-pill active" data-subj="Chemistry">Chemistry</button>
+              <button type="button" class="dl-subj-pill" data-subj="Physics">Physics</button>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="dlCustomName">Chapter Name *</label>
+                <input type="text" id="dlCustomName" maxlength="75" placeholder="e.g. Genetics Revision" required />
+              </div>
+              <div>
+                <label class="field-label" for="dlCustomDate">Deadline Date *</label>
+                <input type="date" id="dlCustomDate" required />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="dlCustomNote">Focus Note (optional)</label>
+              <input type="text" id="dlCustomNote" maxlength="100" placeholder="e.g. NCERT examples + 40 PYQs" />
+            </div>
+            <button type="submit" class="btn-primary">+ Add Deadline Target</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: MISTAKE NOTEBOOK -->
+    <div class="tab-panel" id="panel-notebook">
+      <section class="card" aria-label="Add Chapter Box">
+        <div class="card-title">
+          <span>Add Chapter Box</span>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:600;" id="weakSummaryLabel">0 weak topics</span>
+        </div>
+
+        <form id="chapterForm">
+          <div class="subj-pills" role="group" aria-label="Chapter subject">
+            <button type="button" class="nb-subj-pill active" data-subj="Biology">Biology</button>
+            <button type="button" class="nb-subj-pill" data-subj="Chemistry">Chemistry</button>
+            <button type="button" class="nb-subj-pill" data-subj="Physics">Physics</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="chapterName">Chapter Name *</label>
+              <input type="text" id="chapterName" maxlength="70" placeholder="e.g. Thermodynamics" required />
+            </div>
+            <div>
+              <label class="field-label" for="firstWeakTopic">First Weak Topic (optional)</label>
+              <input type="text" id="firstWeakTopic" maxlength="90" placeholder="e.g. Carnot engine numericals" />
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">Create Chapter Box</button>
+        </form>
+      </section>
+
+      <div class="filter-row" role="group" aria-label="Filter chapters">
+        <button type="button" class="filter-chip active" data-filter="All">All Chapters</button>
+        <button type="button" class="filter-chip" data-filter="Biology">Biology</button>
+        <button type="button" class="filter-chip" data-filter="Chemistry">Chemistry</button>
+        <button type="button" class="filter-chip" data-filter="Physics">Physics</button>
+      </div>
+
+      <div class="chapter-grid" id="chapterGrid">
+        <div class="card empty-state">No chapter boxes yet. Create one above to track weak topics!</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MOCK TESTS -->
+    <div class="tab-panel" id="panel-mocks">
+      <section class="card" aria-label="Mock Test Summary">
+        <div class="card-title">
+          <span>Mock Test Record</span>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:600;">Out of 720</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="mockCount">0</div>
+            <div class="stat-label">Tests Taken</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="mockBest">--</div>
+            <div class="stat-label">Best Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="mockAvg">--</div>
+            <div class="stat-label">Average</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Add Mock Test">
+        <div class="card-title"><span>Log Mock Test Score</span></div>
+        <form id="mockForm">
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="mockName">Test Name *</label>
+              <input type="text" id="mockName" maxlength="70" placeholder="e.g. Full Syllabus Mock 1" required />
+            </div>
+            <div>
+              <label class="field-label" for="mockDate">Test Date</label>
+              <input type="date" id="mockDate" />
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div>
+              <label class="field-label" for="mockBio">Biology (/360)</label>
+              <input type="number" id="mockBio" min="-90" max="360" placeholder="320" required />
+            </div>
+            <div>
+              <label class="field-label" for="mockChem">Chemistry (/180)</label>
+              <input type="number" id="mockChem" min="-45" max="180" placeholder="145" required />
+            </div>
+            <div>
+              <label class="field-label" for="mockPhy">Physics (/180)</label>
+              <input type="number" id="mockPhy" min="-45" max="180" placeholder="135" required />
+            </div>
+          </div>
+
+          <div class="live-total-box">
+            <span>Calculated Total Score</span>
+            <span class="live-total-val" id="mockLiveTotal">0 / 720</span>
+          </div>
+
+          <div>
+            <label class="field-label" for="mockNote">Key Mistake / Note (optional)</label>
+            <input type="text" id="mockNote" maxlength="100" placeholder="e.g. Time short in Physics, revise Optics" />
+          </div>
+
+          <button class="btn-primary" type="submit">Save Mock Test</button>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Mock Test History">
+        <div class="card-title">
+          <span>Score History</span>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:600;" id="mockHistoryLabel">0 tests</span>
+        </div>
+        <div class="log-list" id="mockList">
+          <div class="empty-state">No mock tests logged yet. Add your first test score above!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 5: NCERT SYLLABUS CHECKLIST -->
+    <div class="tab-panel" id="panel-ncert">
+      <section class="card" aria-label="NCERT Syllabus Progress">
+        <div class="card-title">
+          <span>NCERT Syllabus Progress</span>
+          <span style="font-size:0.82rem;color:var(--primary);font-weight:800;" id="ncertOverallPct">0%</span>
+        </div>
+        <div class="bar-track" style="height:10px;margin-bottom:12px;">
+          <div class="bar-fill bar-total" id="ncertOverallBar"></div>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="ncertBioPct">0%</div>
+            <div class="stat-label">Biology</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="ncertChemPct">0%</div>
+            <div class="stat-label">Chemistry</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="ncertPhyPct">0%</div>
+            <div class="stat-label">Physics</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="NCERT Chapters">
+        <div class="filter-row" role="group" aria-label="Filter NCERT subject" style="margin-bottom:10px;">
+          <button type="button" class="ncert-filter-chip active" data-subj="Biology">Biology</button>
+          <button type="button" class="ncert-filter-chip" data-subj="Chemistry">Chemistry</button>
+          <button type="button" class="ncert-filter-chip" data-subj="Physics">Physics</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <input type="text" id="ncertSearch" placeholder="Search chapter name..." aria-label="Search NCERT chapter" />
+        </div>
+
+        <div class="log-list" id="ncertList"></div>
+
+        <form id="ncertAddForm" style="display:flex;gap:8px;margin-top:14px;">
+          <input type="text" id="ncertNewName" maxlength="80" placeholder="Add extra chapter to this subject..." required />
+          <button type="submit" class="btn-small">+ Add</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- HOME SCREEN & BACKUP MODAL -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="installModalTitle">Add to Phone Home Screen</h2>
+        <button type="button" class="btn-del" id="closeInstallBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <ol class="step-list">
+        <li>Download this <strong>neet_tracker.html</strong> file from the Canvas top-right menu.</li>
+        <li>Host it free in 10 seconds by dragging the file onto <strong>app.netlify.com/drop</strong> (or <strong>tiiny.host</strong>) — you'll get your own private link.</li>
+        <li>Open that link on your phone in <strong>Chrome (Android)</strong> → tap <strong>⋮ Menu → Add to Home screen</strong>, or in <strong>Safari (iPhone)</strong> → tap <strong>Share → Add to Home Screen</strong>.</li>
+      </ol>
+
+      <div class="modal-divider"></div>
+
+      <div>
+        <div style="font-size:0.9rem;font-weight:700;margin-bottom:6px;">Backup &amp; Restore Your Data</div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
+          Export your logs, 14h plan, deadline targets, mistake notebook, mock scores, and NCERT progress anytime.
+        </p>
+        <div class="backup-actions">
+          <button type="button" class="btn-secondary" id="exportBtn">Export Backup</button>
+          <button type="button" class="btn-secondary" id="importBtn">Import Backup</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // --- Default 14-Hour NEET Study Plan (8:00 AM – 2:00 AM) ---
+    const PLAN_14H = [
+      {
+        id: "s1",
+        time: "09:00 AM – 12:30 PM",
+        title: "Slot 1: Biology (360 Target — NCERT & Active Recall)",
+        mins: 210,
+        subject: "Biology",
+        breakAfter: "12:30 – 1:05 PM • Break 1: Lunch + 10m walk (zero phone)"
+      },
+      {
+        id: "s2",
+        time: "01:05 PM – 04:05 PM",
+        title: "Slot 2: Chemistry (PW Prachand + Short Notes)",
+        mins: 180,
+        subject: "Chemistry",
+        breakAfter: "4:05 – 4:25 PM • Break 2: Fresh air brisk walk + stretching"
+      },
+      {
+        id: "s3",
+        time: "04:25 PM – 06:55 PM",
+        title: "Slot 3: Physics (PW Prachand / Weak Chapters)",
+        mins: 150,
+        subject: "Physics",
+        breakAfter: "6:55 – 7:30 PM • Break 3: Dinner + 10m walk"
+      },
+      {
+        id: "s4",
+        time: "07:30 PM – 10:00 PM",
+        title: "Slot 4: Self-Practice & NEET PYQs (40–50 Qs)",
+        mins: 150,
+        subject: "Study",
+        breakAfter: null
+      },
+      {
+        id: "s5",
+        time: "10:30 PM – 01:00 AM",
+        title: "Slot 5: Chem NCERT + Physics Formulas & Active Recall",
+        mins: 150,
+        subject: "Study",
+        breakAfter: null
+      }
+    ]; // Total = 840 mins = 14 hours
+
+    const DEFAULT_REMINDERS = [
+      { id: "r1", time: "08:00", label: "Wake up! Slippers + warm water + room reset (8–9 AM)", enabled: true },
+      { id: "r2", time: "09:00", label: "Slot 1: Biology NCERT & Active Recall (3.5 hrs)", enabled: true },
+      { id: "r3", time: "13:05", label: "Slot 2: Chemistry PW Prachand + Short Notes (3 hrs)", enabled: true },
+      { id: "r4", time: "16:05", label: "Break 2: 20m Fresh Air Walk outside (zero screen)", enabled: true },
+      { id: "r5", time: "16:25", label: "Slot 3: Physics PW Prachand / Weak Topics (2.5 hrs)", enabled: true },
+      { id: "r6", time: "19:30", label: "Slot 4: Self-Practice & NEET PYQs 40–50 Qs (2.5 hrs)", enabled: true },
+      { id: "r7", time: "22:00", label: "Reward Slot: 1 Doraemon/Power Rangers Ep (if Slots 1–4 done!)", enabled: true },
+      { id: "r8", time: "22:30", label: "Slot 5: Chem NCERT + Physics Formula Recall (2.5 hrs)", enabled: true },
+      { id: "r9", time: "01:00", label: "Study Stop! Buffer & Wind-down — Sleep by 2:00 AM", enabled: true }
+    ];
+
+    const DEFAULT_BOOKS = [
+      { id: "bk-fingertips", name: "NCERT at Your Fingertips (Bio + Chem)", solved: 0, target: 3500 },
+      { id: "bk-errorless", name: "Errorless (Universal Self Scorer)", solved: 0, target: 4000 },
+      { id: "bk-chem", name: "Chemistry Questions Bank (All Qs)", solved: 0, target: 2500 }
+    ];
+
+    // --- PW Prachand Jan-Feb 2027 Deadline Targets (30 Chemistry + 34 Physics) ---
+    const DEFAULT_DEADLINES = [
+      // CHEMISTRY (1:05 PM Slot)
+      { id: "dl-c1", subject: "Chemistry", dateLabel: "1–2 Jan", start: "2027-01-01", deadline: "2027-01-02", days: 2, month: "Jan", name: "Mole Concept (Avogadro ke aage)", note: "Shuru se mat dekhna; Stoichiometry + Concentration finish karo." },
+      { id: "dl-c2", subject: "Chemistry", dateLabel: "3–4 Jan", start: "2027-01-03", deadline: "2027-01-04", days: 2, month: "Jan", name: "Structure of Atom", note: "Formulas + Quantum numbers ke PYQs." },
+      { id: "dl-c3", subject: "Chemistry", dateLabel: "5–6 Jan", start: "2027-01-05", deadline: "2027-01-06", days: 2, month: "Jan", name: "Periodic Table", note: "Trends + NCERT exceptions." },
+      { id: "dl-c4", subject: "Chemistry", dateLabel: "7–9 Jan", start: "2027-01-07", deadline: "2027-01-09", days: 3, month: "Jan", name: "Chemical Bonding", note: "High weightage; VSEPR, Hybridization, MOT pakka karo." },
+      { id: "dl-c5", subject: "Chemistry", dateLabel: "10 Jan (Sun)", start: "2027-01-10", deadline: "2027-01-10", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 1", note: "Koi naya lecture nahi; 1–9 Jan ka recall + test." },
+      { id: "dl-c6", subject: "Chemistry", dateLabel: "11–12 Jan", start: "2027-01-11", deadline: "2027-01-12", days: 2, month: "Jan", name: "Chemical Thermodynamics", note: "Sign convention + standard numericals." },
+      { id: "dl-c7", subject: "Chemistry", dateLabel: "13–15 Jan", start: "2027-01-13", deadline: "2027-01-15", days: 3, month: "Jan", name: "Equilibrium (Chemical + Ionic)", note: "Ionic mein sirf pH, Buffer, Ksp ke repeat PYQ patterns karo." },
+      { id: "dl-c8", subject: "Chemistry", dateLabel: "16 Jan", start: "2027-01-16", deadline: "2027-01-16", days: 1, month: "Jan", name: "Redox Reactions", note: "Oxidation number + balancing shortcuts." },
+      { id: "dl-c9", subject: "Chemistry", dateLabel: "17 Jan (Sun)", start: "2027-01-17", deadline: "2027-01-17", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 2", note: "11–16 Jan ka recall + test." },
+      { id: "dl-c10", subject: "Chemistry", dateLabel: "18–19 Jan", start: "2027-01-18", deadline: "2027-01-19", days: 2, month: "Jan", name: "IUPAC Naming + Isomerism", note: "Organic ka base; jaldi mat bhagana." },
+      { id: "dl-c11", subject: "Chemistry", dateLabel: "20–23 Jan", start: "2027-01-20", deadline: "2027-01-23", days: 4, month: "Jan", name: "GOC + Purification & Qualitative", note: "Sabse important 4 din; stability orders aur NCERT purification." },
+      { id: "dl-c12", subject: "Chemistry", dateLabel: "24 Jan (Sun)", start: "2027-01-24", deadline: "2027-01-24", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 3", note: "Poori GOC + Isomerism ka test." },
+      { id: "dl-c13", subject: "Chemistry", dateLabel: "25–27 Jan", start: "2027-01-25", deadline: "2027-01-27", days: 3, month: "Jan", name: "Hydrocarbons", note: "NCERT reactions ki 1-page sheet banao." },
+      { id: "dl-c14", subject: "Chemistry", dateLabel: "28–30 Jan", start: "2027-01-28", deadline: "2027-01-30", days: 3, month: "Jan", name: "Haloalkanes & Haloarenes", note: "SN1/SN2 + named reactions." },
+      { id: "dl-c15", subject: "Chemistry", dateLabel: "31 Jan (Sun)", start: "2027-01-31", deadline: "2027-01-31", days: 1, month: "Jan", isRev: true, name: "Month 1 Mega Revision + Test", note: "Poori Jan Chemistry ke short notes + weak PYQs." },
+      { id: "dl-c16", subject: "Chemistry", dateLabel: "1–2 Feb", start: "2027-02-01", deadline: "2027-02-02", days: 2, month: "Feb", name: "Alcohols, Phenols & Ethers", note: "Acidity order + NCERT named reactions." },
+      { id: "dl-c17", subject: "Chemistry", dateLabel: "3–5 Feb", start: "2027-02-03", deadline: "2027-02-05", days: 3, month: "Feb", name: "Aldehydes, Ketones & Carboxylic", note: "High weightage; Aldol, Cannizzaro, tests rat lo." },
+      { id: "dl-c18", subject: "Chemistry", dateLabel: "6 Feb", start: "2027-02-06", deadline: "2027-02-06", days: 1, month: "Feb", name: "Biomolecules", note: "Bio ke overlap ki wajah se 1 din mein NCERT se nipat jayega." },
+      { id: "dl-c19", subject: "Chemistry", dateLabel: "7 Feb (Sun)", start: "2027-02-07", deadline: "2027-02-07", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 5", note: "Poori Organic reactions ka active recall." },
+      { id: "dl-c20", subject: "Chemistry", dateLabel: "8–9 Feb", start: "2027-02-08", deadline: "2027-02-09", days: 2, month: "Feb", name: "Amines", note: "Basicity order + Diazonium salts." },
+      { id: "dl-c21", subject: "Chemistry", dateLabel: "10–11 Feb", start: "2027-02-10", deadline: "2027-02-11", days: 2, month: "Feb", name: "Solutions", note: "Colligative properties + Van't Hoff factor numericals." },
+      { id: "dl-c22", subject: "Chemistry", dateLabel: "12–13 Feb", start: "2027-02-12", deadline: "2027-02-13", days: 2, month: "Feb", name: "Chemical Kinetics", note: "1st order formulas + graphs (free ke marks)." },
+      { id: "dl-c23", subject: "Chemistry", dateLabel: "14 Feb (Sun)", start: "2027-02-14", deadline: "2027-02-14", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 6", note: "8–13 Feb ka recall + test." },
+      { id: "dl-c24", subject: "Chemistry", dateLabel: "15–17 Feb", start: "2027-02-15", deadline: "2027-02-17", days: 3, month: "Feb", name: "Electrochemistry", note: "Nernst eq, Faraday laws, Kohlrausch law." },
+      { id: "dl-c25", subject: "Chemistry", dateLabel: "18–20 Feb", start: "2027-02-18", deadline: "2027-02-20", days: 3, month: "Feb", name: "Coordination Compounds", note: "High weightage; CFT, VBT, Isomerism, NCERT examples." },
+      { id: "dl-c26", subject: "Chemistry", dateLabel: "21 Feb (Sun)", start: "2027-02-21", deadline: "2027-02-21", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 7", note: "15–20 Feb ka recall + test." },
+      { id: "dl-c27", subject: "Chemistry", dateLabel: "22–23 Feb", start: "2027-02-22", deadline: "2027-02-23", days: 2, month: "Feb", name: "d & f-Block Elements", note: "Strict NCERT line-by-line + KMnO4/K2Cr2O7." },
+      { id: "dl-c28", subject: "Chemistry", dateLabel: "24–25 Feb", start: "2027-02-24", deadline: "2027-02-25", days: 2, month: "Feb", name: "p-Block Elements (Gr 13–18)", note: "Sirf updated NEET trends aur NCERT tables." },
+      { id: "dl-c29", subject: "Chemistry", dateLabel: "26–27 Feb", start: "2027-02-26", deadline: "2027-02-27", days: 2, month: "Feb", name: "Practical Chem + Backlog Buffer", note: "Salt analysis basics + jo bhi 1–2 topic bache hon." },
+      { id: "dl-c30", subject: "Chemistry", dateLabel: "28 Feb (Sun)", start: "2027-02-28", deadline: "2027-02-28", days: 1, month: "Feb", isRev: true, name: "Full Chemistry Mock Test", note: "Syllabus Close." },
+
+      // PHYSICS (4:25 PM Slot)
+      { id: "dl-p1", subject: "Physics", dateLabel: "1–2 Jan", start: "2027-01-01", deadline: "2027-01-02", days: 2, month: "Jan", name: "Basic Math + Units & Measurements", note: "15 core formulas wall par chipkao + Error/Dimension PYQs." },
+      { id: "dl-p2", subject: "Physics", dateLabel: "3–5 Jan", start: "2027-01-03", deadline: "2027-01-05", days: 3, month: "Jan", name: "Kinematics (1D + 2D)", note: "Graphs, Projectile, Relative motion ke standard sawal." },
+      { id: "dl-p3", subject: "Physics", dateLabel: "6–7 Jan", start: "2027-01-06", deadline: "2027-01-07", days: 2, month: "Jan", name: "Laws of Motion + Friction", note: "FBD, Pulley, Banking of road." },
+      { id: "dl-p4", subject: "Physics", dateLabel: "8–9 Jan", start: "2027-01-08", deadline: "2027-01-09", days: 2, month: "Jan", name: "Work, Energy & Power", note: "Work-Energy theorem, Vertical circular motion, Collisions." },
+      { id: "dl-p5", subject: "Physics", dateLabel: "10 Jan (Sun)", start: "2027-01-10", deadline: "2027-01-10", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 1", note: "1–9 Jan formula recall + PYQ test." },
+      { id: "dl-p6", subject: "Physics", dateLabel: "11–13 Jan", start: "2027-01-11", deadline: "2027-01-13", days: 3, month: "Jan", name: "Rotational Motion", note: "JEE-level skip karo; MOI, Torque, Angular momentum, Rolling basics." },
+      { id: "dl-p7", subject: "Physics", dateLabel: "14–15 Jan", start: "2027-01-14", deadline: "2027-01-15", days: 2, month: "Jan", name: "Gravitation", note: "High ROI; variation of g, Escape/Orbital velocity." },
+      { id: "dl-p8", subject: "Physics", dateLabel: "16 Jan", start: "2027-01-16", deadline: "2027-01-16", days: 1, month: "Jan", name: "Mechanical Properties of Solids", note: "Stress-strain + Young's modulus (easy 1–2 questions)." },
+      { id: "dl-p9", subject: "Physics", dateLabel: "17 Jan (Sun)", start: "2027-01-17", deadline: "2027-01-17", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 2", note: "11–16 Jan ka recall + test." },
+      { id: "dl-p10", subject: "Physics", dateLabel: "18–19 Jan", start: "2027-01-18", deadline: "2027-01-19", days: 2, month: "Jan", name: "Mechanical Properties of Fluids", note: "Pascal, Bernoulli, Surface tension, Viscosity." },
+      { id: "dl-p11", subject: "Physics", dateLabel: "20–21 Jan", start: "2027-01-20", deadline: "2027-01-21", days: 2, month: "Jan", name: "Thermal Properties + KTG", note: "Calorimetry, Radiation laws, RMS speed, Degrees of freedom." },
+      { id: "dl-p12", subject: "Physics", dateLabel: "22–23 Jan", start: "2027-01-22", deadline: "2027-01-23", days: 2, month: "Jan", name: "Thermodynamics (Physics)", note: "Chem Thermo ke baad ye fast hoga; sign convention alag rakhna." },
+      { id: "dl-p13", subject: "Physics", dateLabel: "24 Jan (Sun)", start: "2027-01-24", deadline: "2027-01-24", days: 1, month: "Jan", isRev: true, name: "Revision + PYQ Test 3", note: "18–23 Jan ka recall + test." },
+      { id: "dl-p14", subject: "Physics", dateLabel: "25–26 Jan", start: "2027-01-25", deadline: "2027-01-26", days: 2, month: "Jan", name: "Oscillations (SHM)", note: "Time period formulas, Spring-block, Energy graphs." },
+      { id: "dl-p15", subject: "Physics", dateLabel: "27–28 Jan", start: "2027-01-27", deadline: "2027-01-28", days: 2, month: "Jan", name: "Waves", note: "Organ pipes, Beats, Standing waves." },
+      { id: "dl-p16", subject: "Physics", dateLabel: "29–30 Jan", start: "2027-01-29", deadline: "2027-01-30", days: 2, month: "Jan", name: "Electric Charges & Fields", note: "Class 12 start; Coulomb, Dipole, Gauss Law." },
+      { id: "dl-p17", subject: "Physics", dateLabel: "31 Jan (Sun)", start: "2027-01-31", deadline: "2027-01-31", days: 1, month: "Jan", isRev: true, name: "Month 1 Mega Revision + Test", note: "Poori Class 11 formula sheet + weak PYQs." },
+      { id: "dl-p18", subject: "Physics", dateLabel: "1–2 Feb", start: "2027-02-01", deadline: "2027-02-02", days: 2, month: "Feb", name: "Potential & Capacitance", note: "Equipotential, Circuits, Dielectrics." },
+      { id: "dl-p19", subject: "Physics", dateLabel: "3–4 Feb", start: "2027-02-03", deadline: "2027-02-04", days: 2, month: "Feb", name: "Current Electricity", note: "High weightage; KVL/KCL, Bridges, Cells, Instruments." },
+      { id: "dl-p20", subject: "Physics", dateLabel: "5–6 Feb", start: "2027-02-05", deadline: "2027-02-06", days: 2, month: "Feb", name: "Moving Charges & Magnetism", note: "Biot-Savart, Ampere law, Force on charge/wire." },
+      { id: "dl-p21", subject: "Physics", dateLabel: "7 Feb (Sun)", start: "2027-02-07", deadline: "2027-02-07", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 5", note: "1–6 Feb ka recall + test." },
+      { id: "dl-p22", subject: "Physics", dateLabel: "8 Feb", start: "2027-02-08", deadline: "2027-02-08", days: 1, month: "Feb", name: "Magnetism & Matter", note: "Dia/Para/Ferro properties + bar magnet formulas." },
+      { id: "dl-p23", subject: "Physics", dateLabel: "9–10 Feb", start: "2027-02-09", deadline: "2027-02-10", days: 2, month: "Feb", name: "Electromagnetic Induction (EMI)", note: "Lenz law, Motional EMF, Self/Mutual induction." },
+      { id: "dl-p24", subject: "Physics", dateLabel: "11–12 Feb", start: "2027-02-11", deadline: "2027-02-12", days: 2, month: "Feb", name: "Alternating Current (AC)", note: "LCR resonance, Power factor, Transformer (high ROI)." },
+      { id: "dl-p25", subject: "Physics", dateLabel: "13 Feb", start: "2027-02-13", deadline: "2027-02-13", days: 1, month: "Feb", name: "Electromagnetic Waves (EMW)", note: "Spectrum order + wave equations (free ke marks)." },
+      { id: "dl-p26", subject: "Physics", dateLabel: "14 Feb (Sun)", start: "2027-02-14", deadline: "2027-02-14", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 6", note: "8–13 Feb ka recall + test." },
+      { id: "dl-p27", subject: "Physics", dateLabel: "15–17 Feb", start: "2027-02-15", deadline: "2027-02-17", days: 3, month: "Feb", name: "Ray Optics & Optical Instruments", note: "Mirrors, Lenses, Prism, Telescope/Microscope." },
+      { id: "dl-p28", subject: "Physics", dateLabel: "18–19 Feb", start: "2027-02-18", deadline: "2027-02-19", days: 2, month: "Feb", name: "Wave Optics", note: "YDSE, Diffraction, Polarization formulas." },
+      { id: "dl-p29", subject: "Physics", dateLabel: "20 Feb", start: "2027-02-20", deadline: "2027-02-20", days: 1, month: "Feb", name: "Dual Nature of Radiation", note: "Photoelectric effect + de Broglie wavelength." },
+      { id: "dl-p30", subject: "Physics", dateLabel: "21 Feb (Sun)", start: "2027-02-21", deadline: "2027-02-21", days: 1, month: "Feb", isRev: true, name: "Revision + PYQ Test 7", note: "Optics + Dual Nature PYQ test." },
+      { id: "dl-p31", subject: "Physics", dateLabel: "22–23 Feb", start: "2027-02-22", deadline: "2027-02-23", days: 2, month: "Feb", name: "Atoms & Nuclei", note: "Bohr model, Binding energy, Nuclear reactions (super scoring)." },
+      { id: "dl-p32", subject: "Physics", dateLabel: "24–25 Feb", start: "2027-02-24", deadline: "2027-02-25", days: 2, month: "Feb", name: "Semiconductor Electronics", note: "Logic gates, Diodes, Rectifiers (guaranteed 3–4 Qs)." },
+      { id: "dl-p33", subject: "Physics", dateLabel: "26–27 Feb", start: "2027-02-26", deadline: "2027-02-27", days: 2, month: "Feb", name: "Experimental Skills + Backlog", note: "Vernier/Screw gauge/Meter bridge + bacha hua backlog." },
+      { id: "dl-p34", subject: "Physics", dateLabel: "28 Feb (Sun)", start: "2027-02-28", deadline: "2027-02-28", days: 1, month: "Feb", isRev: true, name: "Full Physics Mock Test", note: "Syllabus Close." }
+    ];
+
+    const DEFAULT_NCERT = {
+      Biology: [
+        { name: "The Living World & Biological Classification", marks: 12 },
+        { name: "Plant Kingdom & Animal Kingdom", marks: 24 },
+        { name: "Morphology & Anatomy of Flowering Plants", marks: 24 },
+        { name: "Cell: The Unit of Life & Cell Cycle", marks: 24 },
+        { name: "Biomolecules", marks: 16 },
+        { name: "Photosynthesis & Respiration in Plants", marks: 20 },
+        { name: "Plant Growth and Development", marks: 12 },
+        { name: "Human Physiology: Breathing & Body Fluids", marks: 20 },
+        { name: "Human Physiology: Excretion & Locomotion", marks: 20 },
+        { name: "Neural Control & Chemical Coordination", marks: 20 },
+        { name: "Sexual Reproduction in Flowering Plants", marks: 20 },
+        { name: "Human Reproduction & Reproductive Health", marks: 20 },
+        { name: "Principles of Inheritance & Molecular Basis", marks: 40 },
+        { name: "Evolution", marks: 12 },
+        { name: "Human Health and Disease", marks: 20 },
+        { name: "Biotechnology: Principles & Applications", marks: 28 },
+        { name: "Ecology: Organisms, Ecosystem & Biodiversity", marks: 28 }
+      ],
+      Chemistry: [
+        { name: "Some Basic Concepts & Structure of Atom", marks: 12 },
+        { name: "Classification of Elements & Chemical Bonding", marks: 20 },
+        { name: "Thermodynamics & Equilibrium", marks: 20 },
+        { name: "Redox Reactions & Solutions", marks: 12 },
+        { name: "Electrochemistry & Chemical Kinetics", marks: 16 },
+        { name: "p-Block, d- & f-Block Elements", marks: 20 },
+        { name: "Coordination Compounds", marks: 12 },
+        { name: "Organic Chemistry: Basic Principles (GOC)", marks: 16 },
+        { name: "Hydrocarbons", marks: 12 },
+        { name: "Haloalkanes and Haloarenes", marks: 8 },
+        { name: "Alcohols, Phenols and Ethers", marks: 8 },
+        { name: "Aldehydes, Ketones and Carboxylic Acids", marks: 12 },
+        { name: "Amines & Biomolecules", marks: 12 }
+      ],
+      Physics: [
+        { name: "Units, Measurements & Kinematics", marks: 16 },
+        { name: "Laws of Motion & Work, Energy, Power", marks: 16 },
+        { name: "Rotational Motion & Gravitation", marks: 16 },
+        { name: "Properties of Solids & Fluids", marks: 12 },
+        { name: "Thermal Properties, Thermodynamics & KTG", marks: 16 },
+        { name: "Oscillations and Waves", marks: 12 },
+        { name: "Electrostatics & Capacitance", marks: 16 },
+        { name: "Current Electricity", marks: 16 },
+        { name: "Moving Charges, Magnetism & EMI", marks: 16 },
+        { name: "Alternating Current & EM Waves", marks: 8 },
+        { name: "Ray Optics and Wave Optics", marks: 16 },
+        { name: "Dual Nature, Atoms & Nuclei", marks: 12 },
+        { name: "Semiconductor Electronics", marks: 8 }
+      ]
+    };
+
+    const NCERT_MARKS_MAP = {};
+    ["Biology", "Chemistry", "Physics"].forEach((subj) => {
+      DEFAULT_NCERT[subj].forEach((c) => {
+        NCERT_MARKS_MAP[c.name] = c.marks;
+      });
+    });
+
+    function buildDefaultNcertList() {
+      const items = [];
+      let idx = 1;
+      ["Biology", "Chemistry", "Physics"].forEach((subj) => {
+        DEFAULT_NCERT[subj].forEach((c) => {
+          items.push({
+            id: `nc-${idx++}`,
+            subject: subj,
+            name: c.name,
+            marks: c.marks,
+            read: false,
+            pyq: false,
+            rev: false
+          });
+        });
+      });
+      return items;
+    }
+
+    function chapterUnlockedMarks(it) {
+      const m = typeof it.marks === "number" ? it.marks : (NCERT_MARKS_MAP[it.name] || 8);
+      let frac = 0;
+      if (it.read) frac += 0.4;
+      if (it.pyq) frac += 0.3;
+      if (it.rev) frac += 0.3;
+      return Math.round(m * frac);
+    }
+
+    function calcUnlockedTotals(items) {
+      let earned = 0;
+      let maxMarks = 0;
+      items.forEach((it) => {
+        const m = typeof it.marks === "number" ? it.marks : (NCERT_MARKS_MAP[it.name] || 8);
+        maxMarks += m;
+        earned += chapterUnlockedMarks(it);
+      });
+      return { earned, maxMarks };
+    }
+
+    // --- Safe storage helper (migrates v1–v7 data automatically) ---
+    const STORAGE_KEY = "neet_tracker_v1_data";
+
+    function getTodayISO(offsetDays = 0) {
+      const now = new Date();
+      now.setDate(now.getDate() + offsetDays);
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadState() {
+      const today = getTodayISO(0);
+      const defaults = {
+        examDate: "2027-05-02",
+        isCustomDate: false,
+        dailyGoalHours: 14,
+        darkMode: false,
+        logs: [],
+        studyLogs: [],
+        chapters: [],
+        mocks: [],
+        planDate: today,
+        planVersion: "8am_2am",
+        planDone: {},
+        remindersVersion: "8am_2am",
+        reminders: DEFAULT_REMINDERS.map((r) => ({ ...r })),
+        books: DEFAULT_BOOKS.map((b) => ({ ...b })),
+        ncert: buildDefaultNcertList(),
+        deadlineStatus: {},
+        customDeadlines: []
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const samePlanDay = parsed.planDate === today && parsed.planVersion === "8am_2am";
+        return {
+          examDate: typeof parsed.examDate === "string" ? parsed.examDate : defaults.examDate,
+          isCustomDate: Boolean(parsed.isCustomDate),
+          dailyGoalHours: typeof parsed.dailyGoalHours === "number" ? parsed.dailyGoalHours : 14,
+          darkMode: Boolean(parsed.darkMode),
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+          chapters: Array.isArray(parsed.chapters) ? parsed.chapters : [],
+          mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
+          planDate: today,
+          planVersion: "8am_2am",
+          planDone: samePlanDay && parsed.planDone && typeof parsed.planDone === "object" ? parsed.planDone : {},
+          remindersVersion: "8am_2am",
+          reminders: (parsed.remindersVersion === "8am_2am" && Array.isArray(parsed.reminders))
+            ? parsed.reminders
+            : [
+                ...defaults.reminders,
+                ...(Array.isArray(parsed.reminders) ? parsed.reminders.filter((r) => !/^r[1-9]$/.test(r.id)) : [])
+              ],
+          books: Array.isArray(parsed.books) && parsed.books.length > 0 ? parsed.books : defaults.books,
+          ncert: Array.isArray(parsed.ncert) && parsed.ncert.length > 0 ? parsed.ncert.map((it) => ({ ...it, marks: typeof it.marks === "number" ? it.marks : (NCERT_MARKS_MAP[it.name] || 8) })) : defaults.ncert,
+          deadlineStatus: parsed.deadlineStatus && typeof parsed.deadlineStatus === "object" ? parsed.deadlineStatus : {},
+          customDeadlines: Array.isArray(parsed.customDeadlines) ? parsed.customDeadlines : []
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // --- App State ---
+    let state = loadState();
+    let selectedSubject = "Biology";
+    let nbSelectedSubject = "Biology";
+    let nbFilter = "All";
+    let ncertFilter = "Biology";
+    let ncertSearchQuery = "";
+    let weekChartMode = "hours";
+    let dlSubjectFilter = "Both";
+    let dlSecondaryFilter = "All";
+    let dlSearchQuery = "";
+    let dlCustomSubject = "Chemistry";
+    let toastTimer = null;
+    let countdownInterval = null;
+    let reminderInterval = null;
+    let firedRemindersToday = {};
+
+    // Timer state
+    let timerPresetMins = 50;
+    let timerRemainingSecs = 50 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    // --- Helper functions ---
+    function formatDisplayDate(iso) {
+      const parts = iso.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function formatShortDate(iso) {
+      const parts = iso.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    }
+
+    function diffDaysISO(isoA, isoB) {
+      const a = isoA.split("-").map(Number);
+      const b = isoB.split("-").map(Number);
+      const dtA = new Date(a[0], a[1] - 1, a[2]);
+      const dtB = new Date(b[0], b[1] - 1, b[2]);
+      return Math.round((dtA - dtB) / 86400000);
+    }
+
+    function formatMinutes(totalMins) {
+      if (totalMins <= 0) return "0h";
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h === 0) return `${m}m`;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}m`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.56);
+      } catch (e) {
+        // Ignore if audio is blocked before user gesture
+      }
+    }
+
+    function triggerAlert(title, message) {
+      playChime();
+      const banner = document.getElementById("reminderBanner");
+      document.getElementById("reminderBannerText").textContent = `${title}: ${message}`;
+      banner.classList.add("show");
+
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(title, { body: message });
+        }
+      } catch (e) {
+        // Fallback banner is already shown
+      }
+    }
+
+    function computeStreak() {
+      const activeDates = new Set();
+      state.logs.forEach((l) => { if (l.date) activeDates.add(l.date); });
+      state.studyLogs.forEach((s) => { if (s.date) activeDates.add(s.date); });
+      state.mocks.forEach((m) => { if (m.date) activeDates.add(m.date); });
+      if (activeDates.size === 0) return 0;
+
+      let streak = 0;
+      let startOffset = activeDates.has(getTodayISO(0)) ? 0 : -1;
+      for (let i = startOffset; i > -1000; i--) {
+        if (activeDates.has(getTodayISO(i))) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    // --- 1. Countdown logic ---
+    function updateCountdown() {
+      const parts = state.examDate.split("-").map(Number);
+      const target = new Date(parts[0], parts[1] - 1, parts[2], 14, 0, 0).getTime();
+      const diff = target - Date.now();
+
+      const dEl = document.getElementById("cdDays");
+      const hEl = document.getElementById("cdHours");
+      const mEl = document.getElementById("cdMins");
+      const sEl = document.getElementById("cdSecs");
+
+      if (diff <= 0) {
+        dEl.textContent = "0";
+        hEl.textContent = "00";
+        mEl.textContent = "00";
+        sEl.textContent = "00";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      dEl.textContent = String(Math.floor(totalSeconds / 86400));
+      hEl.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+      mEl.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      sEl.textContent = String(totalSeconds % 60).padStart(2, "0");
+    }
+
+    function renderDateHeader() {
+      document.getElementById("examDateDisplay").textContent = formatDisplayDate(state.examDate);
+      document.getElementById("examDateInput").value = state.examDate;
+      document.getElementById("examNote").textContent = state.isCustomDate
+        ? "Using your custom target exam date. Tap Change Date anytime to update."
+        : "Default date is tentative (first Sunday of May 2027). Update it once NTA confirms the official date.";
+    }
+
+    // --- 2. Render Dashboard ---
+    function renderDashboard() {
+      renderWeeklyChart();
+      renderReadiness720();
+      const todayISO = getTodayISO(0);
+      document.getElementById("todayDateLabel").textContent =
+        new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+      let todayQ = 0;
+      let totalQ = 0;
+      let totalCorrect = 0;
+      let totalWithAccuracy = 0;
+      const subjTotals = { Biology: 0, Chemistry: 0, Physics: 0 };
+
+      state.logs.forEach((log) => {
+        totalQ += log.questions;
+        if (log.date === todayISO) todayQ += log.questions;
+        if (subjTotals[log.subject] !== undefined) {
+          subjTotals[log.subject] += log.questions;
+        }
+        if (typeof log.correct === "number" && !Number.isNaN(log.correct)) {
+          totalCorrect += log.correct;
+          totalWithAccuracy += log.questions;
+        }
+      });
+
+      let todayMins = 0;
+      let totalMins = 0;
+      state.studyLogs.forEach((s) => {
+        totalMins += s.minutes;
+        if (s.date === todayISO) todayMins += s.minutes;
+      });
+
+      const streak = computeStreak();
+      const goalMins = (state.dailyGoalHours || 14) * 60;
+      const goalPct = Math.min(100, Math.round((todayMins / goalMins) * 100));
+
+      document.getElementById("statToday").textContent = todayQ;
+      document.getElementById("statTotal").textContent = totalQ;
+      document.getElementById("statAccuracy").textContent =
+        totalWithAccuracy > 0
+          ? `${Math.round((totalCorrect / totalWithAccuracy) * 100)}%`
+          : "--";
+      document.getElementById("statHoursToday").textContent = formatMinutes(todayMins);
+      document.getElementById("statHoursTotal").textContent = formatMinutes(totalMins);
+      document.getElementById("statStreak").textContent = `${streak} 🔥`;
+
+      document.getElementById("goalProgressText").textContent =
+        `${formatMinutes(todayMins)} / ${state.dailyGoalHours || 14}h (${goalPct}%)`;
+      document.getElementById("goalBar").style.width = `${goalPct}%`;
+
+      const maxSubj = Math.max(subjTotals.Biology, subjTotals.Chemistry, subjTotals.Physics, 1);
+      document.getElementById("bioCount").textContent = `${subjTotals.Biology} Qs`;
+      document.getElementById("chemCount").textContent = `${subjTotals.Chemistry} Qs`;
+      document.getElementById("phyCount").textContent = `${subjTotals.Physics} Qs`;
+
+      document.getElementById("bioBar").style.width = `${(subjTotals.Biology / maxSubj) * 100}%`;
+      document.getElementById("chemBar").style.width = `${(subjTotals.Chemistry / maxSubj) * 100}%`;
+      document.getElementById("phyBar").style.width = `${(subjTotals.Physics / maxSubj) * 100}%`;
+
+      const combined = [
+        ...state.logs.map((l) => ({ ...l, kind: "q" })),
+        ...state.studyLogs.map((s) => ({ ...s, kind: "study" }))
+      ].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      document.getElementById("logCountLabel").textContent =
+        `${combined.length} ${combined.length === 1 ? "entry" : "entries"}`;
+
+      const listEl = document.getElementById("logList");
+      if (combined.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No activity logged yet. Add study time or questions above!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = combined.slice(0, 25).map((item) => {
+        const dateText = item.date === todayISO ? "Today" : item.date;
+        if (item.kind === "study") {
+          const noteText = item.note ? escapeHtml(item.note) + " • " : "";
+          return `
+            <div class="log-item">
+              <div class="log-left">
+                <div class="log-top">
+                  <span class="tag tag-Study">Study Time</span>
+                  <span class="log-q">${formatMinutes(item.minutes)}</span>
+                </div>
+                <div class="log-sub">${noteText}${dateText}</div>
+              </div>
+              <button type="button" class="btn-del" data-kind="study" data-id="${item.id}" title="Delete entry" aria-label="Delete entry">&times;</button>
+            </div>
+          `;
+        }
+        const accText = typeof item.correct === "number"
+          ? `${item.correct}/${item.questions} (${Math.round((item.correct / item.questions) * 100)}%)`
+          : "";
+        const topicText = item.topic ? escapeHtml(item.topic) + " • " : "";
+        return `
+          <div class="log-item">
+            <div class="log-left">
+              <div class="log-top">
+                <span class="tag tag-${item.subject}">${item.subject}</span>
+                <span class="log-q">${item.questions} Qs</span>
+                <span style="font-size:0.78rem;color:var(--muted);">${accText}</span>
+              </div>
+              <div class="log-sub">${topicText}${dateText}</div>
+            </div>
+            <button type="button" class="btn-del" data-kind="q" data-id="${item.id}" title="Delete entry" aria-label="Delete entry">&times;</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyTheme() {
+      const isDark = Boolean(state.darkMode);
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeToggleBtn");
+      btn.textContent = isDark ? "☀️" : "🌙";
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0b1414" : "#0f766e");
+    }
+
+    function renderWeeklyChart() {
+      const days = [];
+      for (let i = -6; i <= 0; i++) {
+        const iso = getTodayISO(i);
+        const parts = iso.split("-").map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        const shortDay = dt.toLocaleDateString("en-IN", { weekday: "short" }).slice(0, 3);
+        days.push({ iso, label: i === 0 ? "Today" : shortDay, isToday: i === 0, val: 0 });
+      }
+
+      const dayMap = {};
+      days.forEach((d) => { dayMap[d.iso] = d; });
+
+      if (weekChartMode === "hours") {
+        state.studyLogs.forEach((sLog) => {
+          if (dayMap[sLog.date]) dayMap[sLog.date].val += sLog.minutes / 60;
+        });
+      } else {
+        state.logs.forEach((qLog) => {
+          if (dayMap[qLog.date]) dayMap[qLog.date].val += qLog.questions;
+        });
+      }
+
+      const maxVal = weekChartMode === "hours"
+        ? Math.max(state.dailyGoalHours || 14, ...days.map((d) => d.val))
+        : Math.max(50, ...days.map((d) => d.val));
+
+      const totalVal = days.reduce((acc, d) => acc + d.val, 0);
+
+      document.getElementById("weekChart").innerHTML = days.map((d) => {
+        const pct = maxVal > 0 ? Math.min(100, Math.round((d.val / maxVal) * 100)) : 0;
+        const valText = weekChartMode === "hours"
+          ? (d.val > 0 ? `${d.val.toFixed(d.val % 1 === 0 ? 0 : 1)}h` : "0")
+          : String(Math.round(d.val));
+        return `
+          <div class="week-col ${d.isToday ? "is-today" : ""}">
+            <div class="week-val">${valText}</div>
+            <div class="week-bar-wrap">
+              <div class="week-bar-fill" style="height:${pct}%;"></div>
+            </div>
+            <div class="week-day">${d.label}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (weekChartMode === "hours") {
+        document.getElementById("weekTotalLabel").textContent =
+          `7-day total: ${totalVal.toFixed(totalVal % 1 === 0 ? 0 : 1)} hrs`;
+        document.getElementById("weekGoalHint").textContent =
+          `Goal: ${state.dailyGoalHours || 14}h / day`;
+      } else {
+        document.getElementById("weekTotalLabel").textContent =
+          `7-day total: ${Math.round(totalVal)} Qs`;
+        document.getElementById("weekGoalHint").textContent =
+          `Avg: ${Math.round(totalVal / 7)} Qs / day`;
+      }
+    }
+
+    function colorForPct(pct) {
+      if (pct < 40) return "#ef4444";
+      if (pct < 70) return "#f59e0b";
+      return "#16a34a";
+    }
+
+    function renderBooks() {
+      const list = document.getElementById("booksList");
+      if (!list) return;
+      list.innerHTML = state.books.map((bk) => {
+        const pct = bk.target > 0 ? Math.min(100, Math.round((bk.solved / bk.target) * 100)) : 0;
+        const barCol = colorForPct(pct);
+        return `
+          <div class="book-item">
+            <div class="book-head">
+              <span class="book-name">${escapeHtml(bk.name)}</span>
+              <span class="book-stats">${bk.solved} / ${bk.target} Qs (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barCol};"></div></div>
+            <div class="book-controls">
+              <button type="button" class="book-quick-btn" data-bid="${bk.id}" data-add="10">+10</button>
+              <button type="button" class="book-quick-btn" data-bid="${bk.id}" data-add="25">+25</button>
+              <button type="button" class="book-quick-btn" data-bid="${bk.id}" data-add="50">+50</button>
+              <button type="button" class="book-quick-btn" data-bid="${bk.id}" data-add="100">+100</button>
+              <button type="button" class="book-quick-btn" data-bid="${bk.id}" data-add="-10">-10</button>
+              <label style="font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-left:auto;">
+                Target:
+                <input type="number" class="book-target-input" data-bid="${bk.id}" min="10" max="50000" value="${bk.target}" aria-label="Target questions for ${escapeHtml(bk.name)}" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReadiness720() {
+      let doneMins = 0;
+      PLAN_14H.forEach((b) => { if (state.planDone[b.id]) doneMins += b.mins; });
+      const slotsPct = Math.min(100, Math.round((doneMins / 840) * 100));
+
+      let bkSolved = 0;
+      let bkTarget = 0;
+      state.books.forEach((bk) => {
+        bkSolved += Math.max(0, bk.solved || 0);
+        bkTarget += Math.max(1, bk.target || 1);
+      });
+      const booksPct = bkTarget > 0 ? Math.min(100, Math.round((bkSolved / bkTarget) * 100)) : 0;
+
+      const ncertPct = calcNcertPct(state.ncert);
+
+      let mockPct = 0;
+      if (state.mocks.length > 0) {
+        const recent = state.mocks.slice(0, 3);
+        const avgMock = recent.reduce((acc, m) => acc + Math.max(0, m.total), 0) / recent.length;
+        mockPct = Math.min(100, Math.round((avgMock / 720) * 100));
+      } else {
+        let corr = 0, tot = 0;
+        state.logs.forEach((l) => {
+          if (typeof l.correct === "number" && !Number.isNaN(l.correct)) {
+            corr += l.correct;
+            tot += l.questions;
+          }
+        });
+        mockPct = tot > 0 ? Math.min(100, Math.round((corr / tot) * 100)) : 0;
+      }
+
+      const unlockedAll = calcUnlockedTotals(state.ncert);
+      const projScore = Math.min(720, unlockedAll.earned);
+      const gap = Math.max(0, 720 - projScore);
+
+      const card = document.getElementById("readinessCard");
+      const tag = document.getElementById("readinessZoneTag");
+      const alertEl = document.getElementById("readinessAlert");
+      const meter = document.getElementById("readinessMeterFill");
+
+      card.classList.remove("zone-red", "zone-amber", "zone-green");
+      let barColor = "#ef4444";
+      if (projScore < 350) {
+        card.classList.add("zone-red");
+        tag.textContent = "DANGER • RED";
+        tag.style.background = "#fee2e2";
+        tag.style.color = "#991b1b";
+        alertEl.textContent = "Warning: Abhi 720 se bahut niche ho! Aaj ke slots tick karo aur Fingertips + Errorless solve karo.";
+        barColor = "#ef4444";
+      } else if (projScore < 550) {
+        card.classList.add("zone-amber");
+        tag.textContent = "BUILDING • AMBER";
+        tag.style.background = "#fef3c7";
+        tag.style.color = "#92400e";
+        alertEl.textContent = "Achha chal raha hai, par selection zone ke liye graph ko GREEN (550+) tak le jao!";
+        barColor = "#f59e0b";
+      } else {
+        card.classList.add("zone-green");
+        tag.textContent = "SAFE • GREEN";
+        tag.style.background = "#dcfce7";
+        tag.style.color = "#166534";
+        alertEl.textContent = "Topper Zone! Bas isi speed se revision aur mock tests continue rakho.";
+        barColor = "#16a34a";
+      }
+
+      document.getElementById("readinessScore").textContent = projScore;
+      document.getElementById("readinessGap").textContent =
+        gap === 0 ? "Target 720/720 complete! 🔥" : `720 se abhi ${gap} marks niche ho`;
+      meter.style.height = `${Math.max(projScore > 0 ? 4 : 0, Math.round((projScore / 720) * 100))}%`;
+      meter.style.background = barColor;
+
+      const setPillar = (valId, barId, pct) => {
+        document.getElementById(valId).textContent = `${pct}%`;
+        const b = document.getElementById(barId);
+        b.style.width = `${pct}%`;
+        b.style.background = colorForPct(pct);
+      };
+      setPillar("pilSlotsVal", "pilSlotsBar", slotsPct);
+      setPillar("pilBooksVal", "pilBooksBar", booksPct);
+      setPillar("pilNcertVal", "pilNcertBar", ncertPct);
+      setPillar("pilMockVal", "pilMockBar", mockPct);
+    }
+
+    // --- 3. Render 14-Hour Plan ---
+    function renderPlan() {
+      let doneMins = 0;
+      PLAN_14H.forEach((b) => {
+        if (state.planDone[b.id]) doneMins += b.mins;
+      });
+      const doneHrs = (doneMins / 60).toFixed(doneMins % 60 === 0 ? 0 : 1);
+      document.getElementById("planProgressLabel").textContent = `${doneHrs} / 14 hrs done`;
+
+      const rewardUnlocked = Boolean(
+        state.planDone["s1"] && state.planDone["s2"] && state.planDone["s3"] && state.planDone["s4"]
+      );
+      const rewardClaimed = Boolean(state.planDone["rewardClaimed"]);
+
+      const parts = [];
+      PLAN_14H.forEach((b) => {
+        const isDone = Boolean(state.planDone[b.id]);
+        const hrsText = formatMinutes(b.mins);
+        parts.push(`
+          <div class="plan-item ${isDone ? "done" : ""}">
+            <label class="plan-left">
+              <input type="checkbox" class="plan-check" data-pid="${b.id}" ${isDone ? "checked" : ""} />
+              <div>
+                <div class="plan-title">${escapeHtml(b.title)}</div>
+                <div class="plan-meta">${b.time} • ${hrsText}</div>
+              </div>
+            </label>
+            <button type="button" class="btn-log-block" data-pid="${b.id}">+ Log ${hrsText}</button>
+          </div>
+        `);
+
+        if (b.breakAfter) {
+          parts.push(`<div class="plan-break-line">☕ ${escapeHtml(b.breakAfter)}</div>`);
+        }
+
+        if (b.id === "s4") {
+          parts.push(`
+            <div class="plan-reward-card ${rewardUnlocked ? "unlocked" : ""}">
+              <div class="plan-reward-head">
+                <span style="font-size:0.84rem;font-weight:800;">🎮 10:00 PM – 10:30 PM • Reward Slot (30m)</span>
+                <span class="reward-pill ${rewardUnlocked ? "unlocked" : "locked"}">
+                  ${rewardUnlocked ? "UNLOCKED! Enjoy 1 Episode 🎉" : "LOCKED • Complete Slots 1–4"}
+                </span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--muted);">
+                1 Doraemon / Power Rangers Episode (22m) + 8m eye rest
+              </div>
+              ${rewardUnlocked ? `
+                <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.78rem;font-weight:700;cursor:pointer;margin-top:2px;">
+                  <input type="checkbox" class="reward-check" ${rewardClaimed ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--bio);cursor:pointer;" />
+                  <span>${rewardClaimed ? "Reward Claimed ✓" : "Mark Reward Claimed"}</span>
+                </label>
+              ` : ""}
+            </div>
+          `);
+        }
+      });
+
+      document.getElementById("planList").innerHTML = parts.join("");
+    }
+
+    // --- 4. Render Reminders & Check ---
+    function updateNotifStatus() {
+      const el = document.getElementById("notifStatusText");
+      const btn = document.getElementById("enableNotifBtn");
+      if (!("Notification" in window)) {
+        el.textContent = "In-app sound & banner active (browser popups unsupported)";
+        btn.style.display = "none";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        el.textContent = "Notifications: Enabled (banner + sound + popup)";
+        btn.textContent = "Enabled ✓";
+      } else if (Notification.permission === "denied") {
+        el.textContent = "Browser popups blocked — in-app alert & sound active";
+        btn.textContent = "Blocked";
+      } else {
+        el.textContent = "Tap Enable for popup reminders while app is open";
+        btn.textContent = "Enable Notifications";
+      }
+    }
+
+    function renderReminders() {
+      const list = document.getElementById("reminderList");
+      if (state.reminders.length === 0) {
+        list.innerHTML = `<div class="empty-state">No reminders yet. Add one below!</div>`;
+        return;
+      }
+      const sorted = [...state.reminders].sort((a, b) => a.time.localeCompare(b.time));
+      list.innerHTML = sorted.map((r) => `
+        <div class="rem-item">
+          <input type="checkbox" class="rem-toggle" data-rid="${r.id}" ${r.enabled ? "checked" : ""} aria-label="Toggle reminder" style="width:17px;height:17px;accent-color:var(--primary);cursor:pointer;" />
+          <span class="rem-time">${escapeHtml(r.time)}</span>
+          <span class="rem-label" style="${r.enabled ? "" : "opacity:0.5;text-decoration:line-through;"}">${escapeHtml(r.label)}</span>
+          <button type="button" class="btn-del rem-del" data-rid="${r.id}" title="Delete reminder" aria-label="Delete reminder">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function checkReminders() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHM = `${hh}:${mm}`;
+      const todayKey = getTodayISO(0);
+
+      state.reminders.forEach((r) => {
+        if (!r.enabled) return;
+        const fireKey = `${todayKey}_${r.id}_${r.time}`;
+        if (r.time === currentHM && !firedRemindersToday[fireKey]) {
+          firedRemindersToday[fireKey] = true;
+          triggerAlert("NEET Study Reminder", r.label);
+        }
+      });
+    }
+
+    // --- 5. Render Timer ---
+    function renderTimer() {
+      const m = Math.floor(timerRemainingSecs / 60);
+      const s = timerRemainingSecs % 60;
+      document.getElementById("timerDisplay").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      document.getElementById("timerStartBtn").textContent = timerRunning ? "Pause" : "Start";
+      document.getElementById("timerStatus").textContent = timerRunning
+        ? "Focusing..."
+        : timerRemainingSecs < timerPresetMins * 60
+          ? "Paused"
+          : "Ready";
+    }
+
+    function saveTimerMinutes(mins, label) {
+      if (mins < 1) {
+        showToast("Study at least 1 minute to save.");
+        return;
+      }
+      state.studyLogs.unshift({
+        id: String(Date.now()) + "-t" + Math.random().toString(36).slice(2, 5),
+        ts: Date.now(),
+        date: getTodayISO(0),
+        minutes: mins,
+        note: label || "Focus Timer Session"
+      });
+      saveState();
+      renderDashboard();
+      showToast(`Saved ${formatMinutes(mins)} from timer!`);
+    }
+
+    // --- 6. Render Deadline Target Tab (NEW IN v8) ---
+    function getAllDeadlines() {
+      return [...DEFAULT_DEADLINES, ...(state.customDeadlines || [])];
+    }
+
+    function getDeadlineStatus(id) {
+      return (state.deadlineStatus && state.deadlineStatus[id]) || "pending";
+    }
+
+    function getDeadlinePillHTML(item, status, todayISO) {
+      if (status === "done") {
+        return `<span class="dl-pill dl-pill-done">Completed ✓</span>`;
+      }
+      if (status === "partial") {
+        return `<span class="dl-pill dl-pill-partial">70% Done (Moved On)</span>`;
+      }
+      if (todayISO > item.deadline) {
+        const daysOver = diffDaysISO(todayISO, item.deadline);
+        return `<span class="dl-pill dl-pill-overdue">Overdue by ${daysOver}d</span>`;
+      }
+      if (todayISO === item.deadline) {
+        return `<span class="dl-pill dl-pill-today">Due Today!</span>`;
+      }
+      if (todayISO >= item.start) {
+        return `<span class="dl-pill dl-pill-active">Active Now</span>`;
+      }
+      return `<span class="dl-pill dl-pill-upcoming">Due ${formatShortDate(item.deadline)}</span>`;
+    }
+
+    function getDeadlineStatusBtnHTML(id, status) {
+      if (status === "done") {
+        return `<button type="button" class="dl-status-btn st-done" data-dlid="${id}">✓ Completed</button>`;
+      }
+      if (status === "partial") {
+        return `<button type="button" class="dl-status-btn st-partial" data-dlid="${id}">⚡ 70% Done</button>`;
+      }
+      return `<button type="button" class="dl-status-btn st-pending" data-dlid="${id}">○ Pending</button>`;
+    }
+
+    function getSlotBadgeText(subject) {
+      if (subject === "Chemistry") return "Chemistry • 1:05 PM";
+      if (subject === "Physics") return "Physics • 4:25 PM";
+      return "Biology";
+    }
+
+    function renderDeadlines() {
+      const todayISO = getTodayISO(0);
+      const allItems = getAllDeadlines();
+
+      // 1) Overall weighted progress (done=100%, partial=70%)
+      let weightedSum = 0;
+      let chemDone = 0, chemPartial = 0, chemTotal = 0;
+      let phyDone = 0, phyPartial = 0, phyTotal = 0;
+      let urgentCount = 0;
+
+      allItems.forEach((item) => {
+        const st = getDeadlineStatus(item.id);
+        if (st === "done") weightedSum += 1;
+        else if (st === "partial") weightedSum += 0.7;
+
+        if (item.subject === "Chemistry") {
+          chemTotal++;
+          if (st === "done") chemDone++;
+          else if (st === "partial") chemPartial++;
+        } else if (item.subject === "Physics") {
+          phyTotal++;
+          if (st === "done") phyDone++;
+          else if (st === "partial") phyPartial++;
+        }
+
+        // Urgent badge count: overdue or active today and still pending
+        if (st === "pending" && (todayISO > item.deadline || (todayISO >= item.start && todayISO <= item.deadline))) {
+          urgentCount++;
+        }
+      });
+
+      const overallPct = allItems.length > 0 ? Math.round((weightedSum / allItems.length) * 100) : 0;
+      document.getElementById("dlOverallPctPill").textContent = `${overallPct}% Done`;
+      document.getElementById("dlOverallBar").style.width = `${overallPct}%`;
+
+      document.getElementById("dlChemStat").textContent = `${chemDone + chemPartial} / ${chemTotal}`;
+      document.getElementById("dlChemSub").textContent = `${chemDone} done • ${chemPartial} 70%`;
+      document.getElementById("dlPhyStat").textContent = `${phyDone + phyPartial} / ${phyTotal}`;
+      document.getElementById("dlPhySub").textContent = `${phyDone} done • ${phyPartial} 70%`;
+
+      const daysToFeb28 = Math.max(0, diffDaysISO("2027-02-28", todayISO));
+      document.getElementById("dlDaysLeft").textContent = daysToFeb28;
+
+      const navBadge = document.getElementById("navDeadlineBadge");
+      if (urgentCount > 0) {
+        navBadge.textContent = urgentCount;
+        navBadge.style.display = "inline-block";
+      } else {
+        navBadge.style.display = "none";
+      }
+
+      // 2) Today's Active Targets Card
+      const activeHeading = document.getElementById("dlActiveHeading");
+      const activeDateTag = document.getElementById("dlActiveDateTag");
+      const activeList = document.getElementById("dlActiveList");
+
+      if (todayISO < "2027-01-01") {
+        activeHeading.textContent = "Starts 1 Jan 2027 — Next Up:";
+        activeDateTag.textContent = "Jan 1–2 Targets";
+        const firstTargets = allItems.filter((it) => it.start === "2027-01-01");
+        activeList.innerHTML = firstTargets.map((it) => {
+          const st = getDeadlineStatus(it.id);
+          return `
+            <div class="dl-card subj-${it.subject} ${st === "done" ? "st-done-card" : st === "partial" ? "st-partial-card" : ""}">
+              <div class="dl-card-head">
+                <div class="dl-tags">
+                  <span class="tag tag-${it.subject}">${getSlotBadgeText(it.subject)}</span>
+                  <span class="dl-date-tag">Due ${formatShortDate(it.deadline)}</span>
+                </div>
+                ${getDeadlineStatusBtnHTML(it.id, st)}
+              </div>
+              <div class="dl-name">${escapeHtml(it.name)}</div>
+              ${it.note ? `<div class="dl-note">${escapeHtml(it.note)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      } else if (todayISO > "2027-02-28") {
+        activeHeading.textContent = "Jan–Feb Sprint Complete!";
+        activeDateTag.textContent = "Ended 28 Feb 2027";
+        activeList.innerHTML = `
+          <div style="font-size:0.86rem;font-weight:700;color:var(--primary-dark);">
+            Jan–Feb PW Prachand Sprint window complete! Overall weighted completion: ${overallPct}% (${chemDone + chemPartial}/${chemTotal} Chem, ${phyDone + phyPartial}/${phyTotal} Phy).
+          </div>
+        `;
+      } else {
+        activeHeading.textContent = "Today's Active Targets";
+        activeDateTag.textContent = formatShortDate(todayISO) + " 2027";
+        const activeItems = allItems.filter((it) => todayISO >= it.start && todayISO <= it.deadline);
+        if (activeItems.length === 0) {
+          activeList.innerHTML = `<div class="empty-state" style="padding:10px;">No active targets scheduled for today.</div>`;
+        } else {
+          activeList.innerHTML = activeItems.map((it) => {
+            const st = getDeadlineStatus(it.id);
+            return `
+              <div class="dl-card subj-${it.subject} ${st === "done" ? "st-done-card" : st === "partial" ? "st-partial-card" : ""}">
+                <div class="dl-card-head">
+                  <div class="dl-tags">
+                    <span class="tag tag-${it.subject}">${getSlotBadgeText(it.subject)}</span>
+                    ${getDeadlinePillHTML(it, st, todayISO)}
+                  </div>
+                  ${getDeadlineStatusBtnHTML(it.id, st)}
+                </div>
+                <div class="dl-name">${escapeHtml(it.name)}</div>
+                ${it.note ? `<div class="dl-note">${escapeHtml(it.note)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // 3) Filtered Chapter Deadlines List
+      const q = dlSearchQuery.toLowerCase();
+      const filtered = allItems.filter((it) => {
+        if (dlSubjectFilter !== "Both" && it.subject !== dlSubjectFilter) return false;
+        const st = getDeadlineStatus(it.id);
+        if (dlSecondaryFilter === "Jan" && it.month !== "Jan") return false;
+        if (dlSecondaryFilter === "Feb" && it.month !== "Feb") return false;
+        if (dlSecondaryFilter === "Pending" && st !== "pending") return false;
+        if (dlSecondaryFilter === "Partial" && st !== "partial") return false;
+        if (dlSecondaryFilter === "Done" && st !== "done") return false;
+        if (dlSecondaryFilter === "Overdue" && !(st === "pending" && todayISO > it.deadline)) return false;
+        if (q && !it.name.toLowerCase().includes(q) && !(it.note || "").toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => a.start.localeCompare(b.start) || (a.subject === "Chemistry" ? -1 : 1));
+
+      document.getElementById("dlShowingLabel").textContent = `Showing ${filtered.length} of ${allItems.length}`;
+      const listEl = document.getElementById("dlList");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No deadline targets match this filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((it) => {
+        const st = getDeadlineStatus(it.id);
+        const cardCls = st === "done" ? "st-done-card" : st === "partial" ? "st-partial-card" : "";
+        return `
+          <div class="dl-card subj-${it.subject} ${cardCls}">
+            <div class="dl-card-head">
+              <div class="dl-tags">
+                <span class="tag tag-${it.subject}">${getSlotBadgeText(it.subject)}</span>
+                <span class="dl-date-tag">${escapeHtml(it.dateLabel)} • ${it.days}d</span>
+                ${it.isRev ? `<span class="dl-rev-tag">Sunday Test</span>` : ""}
+              </div>
+              ${it.isCustom ? `<button type="button" class="btn-del dl-custom-del" data-dlid="${it.id}" title="Delete custom target" aria-label="Delete custom target">&times;</button>` : ""}
+            </div>
+            <div class="dl-name">${escapeHtml(it.name)}</div>
+            ${it.note ? `<div class="dl-note">${escapeHtml(it.note)}</div>` : ""}
+            <div class="dl-foot">
+              ${getDeadlinePillHTML(it, st, todayISO)}
+              ${getDeadlineStatusBtnHTML(it.id, st)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function cycleDeadlineStatus(id) {
+      const cur = getDeadlineStatus(id);
+      const next = cur === "pending" ? "partial" : cur === "partial" ? "done" : "pending";
+      if (!state.deadlineStatus) state.deadlineStatus = {};
+      state.deadlineStatus[id] = next;
+      saveState();
+      renderDeadlines();
+      if (next === "partial") showToast("Marked 70% Done (Moved On) ⚡");
+      else if (next === "done") showToast("Chapter Completed ✓");
+      else showToast("Reset to Pending");
+    }
+
+    // --- 7. Render Mistake Notebook ---
+    function renderNotebook() {
+      let totalWeak = 0;
+      state.chapters.forEach((ch) => {
+        ch.topics.forEach((t) => {
+          if (!t.revised) totalWeak++;
+        });
+      });
+
+      const badge = document.getElementById("navWeakBadge");
+      if (totalWeak > 0) {
+        badge.textContent = totalWeak;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+      document.getElementById("weakSummaryLabel").textContent =
+        `${totalWeak} weak ${totalWeak === 1 ? "topic" : "topics"}`;
+
+      const filtered = nbFilter === "All"
+        ? state.chapters
+        : state.chapters.filter((ch) => ch.subject === nbFilter);
+
+      const grid = document.getElementById("chapterGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card empty-state">No chapter boxes here yet. Create a chapter box above to note your weak topics!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((ch) => {
+        const weakLeft = ch.topics.filter((t) => !t.revised).length;
+        const weakBadge = ch.topics.length === 0
+          ? `<span class="weak-count all-clear">0 topics</span>`
+          : weakLeft === 0
+            ? `<span class="weak-count all-clear">All revised!</span>`
+            : `<span class="weak-count">${weakLeft} weak</span>`;
+
+        const topicsHTML = ch.topics.length === 0
+          ? `<div style="font-size:0.8rem;color:var(--muted);padding:2px 0;">No weak topics added yet. Add one below.</div>`
+          : ch.topics.map((t) => `
+              <div class="topic-item ${t.revised ? "revised" : ""}">
+                <label class="topic-label">
+                  <input type="checkbox" class="topic-toggle" data-chid="${ch.id}" data-tid="${t.id}" ${t.revised ? "checked" : ""} />
+                  <span class="topic-text">${escapeHtml(t.text)}</span>
+                </label>
+                <button type="button" class="btn-del topic-del" data-chid="${ch.id}" data-tid="${t.id}" title="Delete topic" aria-label="Delete topic">&times;</button>
+              </div>
+            `).join("");
+
+        return `
+          <div class="chapter-box subj-${ch.subject}">
+            <div class="chapter-head">
+              <div>
+                <div class="chapter-meta">
+                  <span class="tag tag-${ch.subject}">${ch.subject}</span>
+                  ${weakBadge}
+                </div>
+                <div class="chapter-title">${escapeHtml(ch.name)}</div>
+              </div>
+              <button type="button" class="btn-del ch-del" data-chid="${ch.id}" title="Delete chapter box" aria-label="Delete chapter box">&times;</button>
+            </div>
+            <div class="topic-list">${topicsHTML}</div>
+            <form class="topic-add-form" data-chid="${ch.id}">
+              <input type="text" maxlength="90" placeholder="Add weak topic in this chapter..." required />
+              <button type="submit" class="btn-small">+ Add</button>
+            </form>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- 8. Render Mock Tests ---
+    function updateMockLiveTotal() {
+      const b = parseInt(document.getElementById("mockBio").value, 10) || 0;
+      const c = parseInt(document.getElementById("mockChem").value, 10) || 0;
+      const p = parseInt(document.getElementById("mockPhy").value, 10) || 0;
+      document.getElementById("mockLiveTotal").textContent = `${b + c + p} / 720`;
+    }
+
+    function renderMocks() {
+      renderReadiness720();
+      const count = state.mocks.length;
+      document.getElementById("mockCount").textContent = count;
+      document.getElementById("mockHistoryLabel").textContent =
+        `${count} ${count === 1 ? "test" : "tests"}`;
+
+      if (count === 0) {
+        document.getElementById("mockBest").textContent = "--";
+        document.getElementById("mockAvg").textContent = "--";
+        document.getElementById("mockList").innerHTML =
+          `<div class="empty-state">No mock tests logged yet. Add your first test score above!</div>`;
+        return;
+      }
+
+      const totals = state.mocks.map((m) => m.total);
+      const best = Math.max(...totals);
+      const avg = Math.round(totals.reduce((acc, v) => acc + v, 0) / count);
+
+      document.getElementById("mockBest").textContent = best;
+      document.getElementById("mockAvg").textContent = avg;
+
+      document.getElementById("mockList").innerHTML = state.mocks.map((m) => {
+        const pct = Math.max(0, Math.min(100, (m.total / 720) * 100));
+        return `
+          <div class="mock-item">
+            <div class="mock-head">
+              <div>
+                <div class="mock-name">${escapeHtml(m.name)}</div>
+                <div class="mock-date">${escapeHtml(m.date)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="mock-score-big">${m.total} / 720</span>
+                <button type="button" class="btn-del mock-del" data-id="${m.id}" title="Delete test" aria-label="Delete test">&times;</button>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-total" style="width:${pct}%"></div></div>
+            <div class="mock-pills">
+              <span class="tag tag-Biology">Bio ${m.bio}/360</span>
+              <span class="tag tag-Chemistry">Chem ${m.chem}/180</span>
+              <span class="tag tag-Physics">Phy ${m.phy}/180</span>
+            </div>
+            ${m.note ? `<div class="mock-note">${escapeHtml(m.note)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- 9. Render NCERT Syllabus ---
+    function calcNcertPct(items) {
+      if (items.length === 0) return 0;
+      let done = 0;
+      items.forEach((it) => {
+        if (it.read) done++;
+        if (it.pyq) done++;
+        if (it.rev) done++;
+      });
+      return Math.round((done / (items.length * 3)) * 100);
+    }
+
+    function renderNcert() {
+      renderReadiness720();
+      const allPct = calcNcertPct(state.ncert);
+
+      const tAll = calcUnlockedTotals(state.ncert);
+      const tBio = calcUnlockedTotals(state.ncert.filter((x) => x.subject === "Biology"));
+      const tChem = calcUnlockedTotals(state.ncert.filter((x) => x.subject === "Chemistry"));
+      const tPhy = calcUnlockedTotals(state.ncert.filter((x) => x.subject === "Physics"));
+      document.getElementById("ncertOverallPct").textContent = `${tAll.earned} / ${tAll.maxMarks} marks (${allPct}%)`;
+      document.getElementById("ncertOverallBar").style.width = `${allPct}%`;
+      document.getElementById("ncertBioPct").textContent = `${tBio.earned}/${tBio.maxMarks}`;
+      document.getElementById("ncertChemPct").textContent = `${tChem.earned}/${tChem.maxMarks}`;
+      document.getElementById("ncertPhyPct").textContent = `${tPhy.earned}/${tPhy.maxMarks}`;
+
+      const q = ncertSearchQuery.toLowerCase();
+      const filtered = state.ncert.filter((it) => {
+        if (it.subject !== ncertFilter) return false;
+        if (q && !it.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const list = document.getElementById("ncertList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">No matching chapters found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((it) => {
+        const allDone = it.read && it.pyq && it.rev;
+        return `
+          <div class="ncert-row ${allDone ? "done-all" : ""}">
+            <div class="ncert-top">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                <span class="ncert-name">${escapeHtml(it.name)}</span>
+                <span class="tag tag-${it.subject}">+${chapterUnlockedMarks(it)}/${typeof it.marks === "number" ? it.marks : (NCERT_MARKS_MAP[it.name] || 8)} marks</span>
+              </div>
+              <button type="button" class="btn-del ncert-del" data-nid="${it.id}" title="Remove chapter" aria-label="Remove chapter">&times;</button>
+            </div>
+            <div class="ncert-checks">
+              <label class="ncert-check-label">
+                <input type="checkbox" class="ncert-cb" data-nid="${it.id}" data-field="read" ${it.read ? "checked" : ""} />
+                NCERT Read
+              </label>
+              <label class="ncert-check-label">
+                <input type="checkbox" class="ncert-cb" data-nid="${it.id}" data-field="pyq" ${it.pyq ? "checked" : ""} />
+                PYQs Done
+              </label>
+              <label class="ncert-check-label">
+                <input type="checkbox" class="ncert-cb" data-nid="${it.id}" data-field="rev" ${it.rev ? "checked" : ""} />
+                Revised
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- Event Listeners ---
+    document.getElementById("booksList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".book-quick-btn");
+      if (!btn) return;
+      const bk = state.books.find((b) => b.id === btn.dataset.bid);
+      if (!bk) return;
+      const delta = parseInt(btn.dataset.add, 10) || 0;
+      bk.solved = Math.max(0, (bk.solved || 0) + delta);
+      saveState();
+      renderBooks();
+      renderReadiness720();
+      if (delta > 0) showToast(`+${delta} Qs added to ${bk.name}!`);
+    });
+
+    document.getElementById("booksList").addEventListener("change", (e) => {
+      const inp = e.target.closest(".book-target-input");
+      if (!inp) return;
+      const bk = state.books.find((b) => b.id === inp.dataset.bid);
+      if (!bk) return;
+      const val = parseInt(inp.value, 10);
+      if (val && val >= 10) {
+        bk.target = val;
+        saveState();
+        renderBooks();
+        renderReadiness720();
+        showToast("Book target updated!");
+      }
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+      showToast(state.darkMode ? "Dark Mode enabled" : "Light Mode enabled");
+    });
+
+    document.querySelectorAll(".chart-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        weekChartMode = btn.dataset.mode;
+        document.querySelectorAll(".chart-mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderWeeklyChart();
+      });
+    });
+
+    document.getElementById("dismissBannerBtn").addEventListener("click", () => {
+      document.getElementById("reminderBanner").classList.remove("show");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${target}`).classList.add("active");
+      });
+    });
+
+    // Deadline Target Tab Event Listeners
+    document.querySelectorAll(".dl-subj-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dlSubjectFilter = btn.dataset.subj;
+        document.querySelectorAll(".dl-subj-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDeadlines();
+      });
+    });
+
+    document.querySelectorAll(".dl-filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dlSecondaryFilter = btn.dataset.filter;
+        document.querySelectorAll(".dl-filter-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDeadlines();
+      });
+    });
+
+    document.getElementById("dlSearch").addEventListener("input", (e) => {
+      dlSearchQuery = e.target.value.trim();
+      renderDeadlines();
+    });
+
+    document.getElementById("panel-deadlines").addEventListener("click", (e) => {
+      const statusBtn = e.target.closest(".dl-status-btn");
+      if (statusBtn) {
+        cycleDeadlineStatus(statusBtn.dataset.dlid);
+        return;
+      }
+      const delBtn = e.target.closest(".dl-custom-del");
+      if (delBtn) {
+        const id = delBtn.dataset.dlid;
+        state.customDeadlines = (state.customDeadlines || []).filter((item) => item.id !== id);
+        if (state.deadlineStatus && state.deadlineStatus[id]) delete state.deadlineStatus[id];
+        saveState();
+        renderDeadlines();
+        showToast("Custom target deleted.");
+      }
+    });
+
+    document.querySelectorAll(".dl-subj-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dlCustomSubject = btn.dataset.subj;
+        document.querySelectorAll(".dl-subj-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("dlCustomForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("dlCustomName").value.trim();
+      const deadline = document.getElementById("dlCustomDate").value;
+      const note = document.getElementById("dlCustomNote").value.trim();
+      if (!name || !deadline) {
+        showToast("Enter chapter name and deadline date.");
+        return;
+      }
+      const mNum = parseInt(deadline.split("-")[1], 10);
+      const month = mNum === 1 ? "Jan" : mNum === 2 ? "Feb" : formatShortDate(deadline).split(" ")[1] || "Jan";
+      if (!Array.isArray(state.customDeadlines)) state.customDeadlines = [];
+      state.customDeadlines.push({
+        id: "dl-custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+        subject: dlCustomSubject,
+        dateLabel: formatShortDate(deadline),
+        start: deadline,
+        deadline,
+        days: 1,
+        month,
+        name,
+        note,
+        isCustom: true
+      });
+      saveState();
+      renderDeadlines();
+      document.getElementById("dlCustomName").value = "";
+      document.getElementById("dlCustomNote").value = "";
+      showToast(`Added "${name}" deadline!`);
+    });
+
+    document.getElementById("toggleDateBtn").addEventListener("click", () => {
+      document.getElementById("dateEditor").classList.toggle("open");
+    });
+
+    document.getElementById("saveDateBtn").addEventListener("click", () => {
+      const val = document.getElementById("examDateInput").value;
+      if (!val) {
+        showToast("Please pick a valid date.");
+        return;
+      }
+      state.examDate = val;
+      state.isCustomDate = true;
+      saveState();
+      applyTheme();
+      renderDateHeader();
+      updateCountdown();
+      document.getElementById("dateEditor").classList.remove("open");
+      showToast("Exam date updated!");
+    });
+
+    // Pomodoro Timer events
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerRunning = false;
+        timerPresetMins = parseInt(btn.dataset.mins, 10);
+        timerRemainingSecs = timerPresetMins * 60;
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTimer();
+      });
+    });
+
+    document.getElementById("timerStartBtn").addEventListener("click", () => {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        renderTimer();
+        return;
+      }
+      if (timerRemainingSecs <= 0) {
+        timerRemainingSecs = timerPresetMins * 60;
+      }
+      timerRunning = true;
+      renderTimer();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerRemainingSecs--;
+        if (timerRemainingSecs <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRunning = false;
+          timerRemainingSecs = 0;
+          renderTimer();
+          saveTimerMinutes(timerPresetMins, `${timerPresetMins}m Focus Session`);
+          triggerAlert("Focus Timer Complete", `Great job! ${timerPresetMins} mins saved to your 14-hour goal.`);
+        } else {
+          renderTimer();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      timerRemainingSecs = timerPresetMins * 60;
+      renderTimer();
+    });
+
+    document.getElementById("timerSaveBtn").addEventListener("click", () => {
+      const elapsedSecs = timerPresetMins * 60 - timerRemainingSecs;
+      const elapsedMins = Math.floor(elapsedSecs / 60);
+      if (elapsedMins < 1) {
+        showToast("Run the timer for at least 1 minute first.");
+        return;
+      }
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      timerRemainingSecs = timerPresetMins * 60;
+      renderTimer();
+      saveTimerMinutes(elapsedMins, "Focus Timer Session");
+    });
+
+    // 14-Hour Plan events
+    document.getElementById("resetPlanBtn").addEventListener("click", () => {
+      state.planDone = {};
+      saveState();
+      renderPlan();
+      renderReadiness720();
+      showToast("Today's 8 AM–2 AM slots reset!");
+    });
+
+    document.getElementById("planList").addEventListener("change", (e) => {
+      const rewardCb = e.target.closest(".reward-check");
+      if (rewardCb) {
+        state.planDone["rewardClaimed"] = rewardCb.checked;
+        saveState();
+        renderPlan();
+        if (rewardCb.checked) showToast("Reward claimed! Ab 10:30 PM Slot 5 ke liye ready ho jao!");
+        return;
+      }
+      const cb = e.target.closest(".plan-check");
+      if (!cb) return;
+      state.planDone[cb.dataset.pid] = cb.checked;
+      saveState();
+      renderPlan();
+      renderReadiness720();
+    });
+
+    document.getElementById("planList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-log-block");
+      if (!btn) return;
+      const block = PLAN_14H.find((b) => b.id === btn.dataset.pid);
+      if (!block) return;
+      state.planDone[block.id] = true;
+      state.studyLogs.unshift({
+        id: String(Date.now()) + "-p" + Math.random().toString(36).slice(2, 5),
+        ts: Date.now(),
+        date: getTodayISO(0),
+        minutes: block.mins,
+        note: block.title
+      });
+      saveState();
+      renderPlan();
+      renderDashboard();
+      renderReadiness720();
+      showToast(`Logged ${formatMinutes(block.mins)} (${block.subject})!`);
+    });
+
+    // Reminders events
+    document.getElementById("enableNotifBtn").addEventListener("click", () => {
+      if (!("Notification" in window)) {
+        showToast("In-app sound & banner alerts are ready!");
+        return;
+      }
+      try {
+        Notification.requestPermission().then(() => {
+          updateNotifStatus();
+          if (Notification.permission === "granted") {
+            showToast("Notifications enabled!");
+          } else {
+            showToast("Using in-app banner & sound alerts.");
+          }
+        });
+      } catch (e) {
+        showToast("Using in-app banner & sound alerts.");
+      }
+    });
+
+    document.getElementById("testNotifBtn").addEventListener("click", () => {
+      triggerAlert("NEET Study Reminder", "Time to focus on your 14-hour target!");
+    });
+
+    document.getElementById("reminderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const time = document.getElementById("remTime").value;
+      const label = document.getElementById("remLabel").value.trim();
+      if (!time || !label) return;
+      state.reminders.push({
+        id: String(Date.now()) + "-r" + Math.random().toString(36).slice(2, 5),
+        time,
+        label,
+        enabled: true
+      });
+      saveState();
+      renderReminders();
+      document.getElementById("remTime").value = "";
+      document.getElementById("remLabel").value = "";
+      showToast(`Reminder set for ${time}!`);
+    });
+
+    document.getElementById("reminderList").addEventListener("change", (e) => {
+      const cb = e.target.closest(".rem-toggle");
+      if (!cb) return;
+      const r = state.reminders.find((item) => item.id === cb.dataset.rid);
+      if (!r) return;
+      r.enabled = cb.checked;
+      saveState();
+      renderReminders();
+    });
+
+    document.getElementById("reminderList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".rem-del");
+      if (!btn) return;
+      state.reminders = state.reminders.filter((item) => item.id !== btn.dataset.rid);
+      saveState();
+      renderReminders();
+      showToast("Reminder removed.");
+    });
+
+    // Question form subject pills & quick add
+    document.querySelectorAll(".subj-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSubject = btn.dataset.subj;
+        document.querySelectorAll(".subj-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".quick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById("qCount");
+        const current = parseInt(input.value, 10) || 0;
+        input.value = current + parseInt(btn.dataset.add, 10);
+        input.focus();
+      });
+    });
+
+    // Study time quick add & submit
+    document.querySelectorAll(".study-quick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const addMins = parseInt(btn.dataset.mins, 10);
+        const hIn = document.getElementById("studyHours");
+        const mIn = document.getElementById("studyMins");
+        const curTotal = (parseInt(hIn.value, 10) || 0) * 60 + (parseInt(mIn.value, 10) || 0) + addMins;
+        hIn.value = Math.floor(curTotal / 60);
+        mIn.value = curTotal % 60;
+      });
+    });
+
+    document.getElementById("studyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hrs = parseInt(document.getElementById("studyHours").value, 10) || 0;
+      const mins = parseInt(document.getElementById("studyMins").value, 10) || 0;
+      const totalMins = hrs * 60 + mins;
+      const note = document.getElementById("studyNote").value.trim();
+
+      if (totalMins < 1) {
+        showToast("Enter at least 1 minute of study.");
+        return;
+      }
+
+      state.studyLogs.unshift({
+        id: String(Date.now()) + "-s" + Math.random().toString(36).slice(2, 5),
+        ts: Date.now(),
+        date: getTodayISO(0),
+        minutes: totalMins,
+        note
+      });
+      saveState();
+      renderDashboard();
+
+      document.getElementById("studyHours").value = "";
+      document.getElementById("studyMins").value = "";
+      document.getElementById("studyNote").value = "";
+      showToast(`Saved ${formatMinutes(totalMins)} study time!`);
+    });
+
+    // Question practice submit
+    document.getElementById("logForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const qCount = parseInt(document.getElementById("qCount").value, 10);
+      const qCorrectRaw = document.getElementById("qCorrect").value.trim();
+      const qTopic = document.getElementById("qTopic").value.trim();
+
+      if (!qCount || qCount < 1) {
+        showToast("Enter at least 1 question.");
+        return;
+      }
+
+      let qCorrect = null;
+      if (qCorrectRaw !== "") {
+        qCorrect = parseInt(qCorrectRaw, 10);
+        if (Number.isNaN(qCorrect) || qCorrect < 0 || qCorrect > qCount) {
+          showToast("Correct count must be between 0 and total solved.");
+          return;
+        }
+      }
+
+      state.logs.unshift({
+        id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
+        ts: Date.now(),
+        date: getTodayISO(0),
+        subject: selectedSubject,
+        questions: qCount,
+        correct: qCorrect,
+        topic: qTopic
+      });
+      saveState();
+      renderDashboard();
+
+      document.getElementById("qCount").value = "";
+      document.getElementById("qCorrect").value = "";
+      document.getElementById("qTopic").value = "";
+      showToast(`Saved ${qCount} ${selectedSubject} Qs!`);
+    });
+
+    // Delete log entry (question or study time)
+    document.getElementById("logList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-del");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const kind = btn.dataset.kind;
+      if (kind === "study") {
+        state.studyLogs = state.studyLogs.filter((item) => item.id !== id);
+      } else {
+        state.logs = state.logs.filter((item) => item.id !== id);
+      }
+      saveState();
+      renderDashboard();
+      showToast("Entry deleted.");
+    });
+
+    // Mistake Notebook events
+    document.querySelectorAll(".nb-subj-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        nbSelectedSubject = btn.dataset.subj;
+        document.querySelectorAll(".nb-subj-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        nbFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNotebook();
+      });
+    });
+
+    document.getElementById("chapterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("chapterName").value.trim();
+      const firstTopic = document.getElementById("firstWeakTopic").value.trim();
+      if (!name) {
+        showToast("Please enter a chapter name.");
+        return;
+      }
+
+      const topics = firstTopic
+        ? [{
+            id: String(Date.now()) + "-t" + Math.random().toString(36).slice(2, 5),
+            text: firstTopic,
+            revised: false
+          }]
+        : [];
+
+      state.chapters.unshift({
+        id: String(Date.now()) + "-c" + Math.random().toString(36).slice(2, 5),
+        subject: nbSelectedSubject,
+        name,
+        topics
+      });
+
+      saveState();
+      renderNotebook();
+
+      document.getElementById("chapterName").value = "";
+      document.getElementById("firstWeakTopic").value = "";
+      showToast(`Created "${name}" box!`);
+    });
+
+    const chapterGrid = document.getElementById("chapterGrid");
+
+    chapterGrid.addEventListener("submit", (e) => {
+      const form = e.target.closest(".topic-add-form");
+      if (!form) return;
+      e.preventDefault();
+      const chId = form.dataset.chid;
+      const input = form.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const ch = state.chapters.find((c) => c.id === chId);
+      if (!ch) return;
+
+      ch.topics.push({
+        id: String(Date.now()) + "-t" + Math.random().toString(36).slice(2, 5),
+        text,
+        revised: false
+      });
+      saveState();
+      renderNotebook();
+      showToast("Weak topic added!");
+    });
+
+    chapterGrid.addEventListener("change", (e) => {
+      const cb = e.target.closest(".topic-toggle");
+      if (!cb) return;
+      const ch = state.chapters.find((c) => c.id === cb.dataset.chid);
+      if (!ch) return;
+      const t = ch.topics.find((item) => item.id === cb.dataset.tid);
+      if (!t) return;
+      t.revised = cb.checked;
+      saveState();
+      renderNotebook();
+    });
+
+    chapterGrid.addEventListener("click", (e) => {
+      const chDel = e.target.closest(".ch-del");
+      if (chDel) {
+        state.chapters = state.chapters.filter((c) => c.id !== chDel.dataset.chid);
+        saveState();
+        renderNotebook();
+        showToast("Chapter box deleted.");
+        return;
+      }
+
+      const tDel = e.target.closest(".topic-del");
+      if (tDel) {
+        const ch = state.chapters.find((c) => c.id === tDel.dataset.chid);
+        if (!ch) return;
+        ch.topics = ch.topics.filter((t) => t.id !== tDel.dataset.tid);
+        saveState();
+        renderNotebook();
+        showToast("Topic removed.");
+      }
+    });
+
+    // Mock Test events
+    ["mockBio", "mockChem", "mockPhy"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateMockLiveTotal);
+    });
+
+    document.getElementById("mockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("mockName").value.trim();
+      const date = document.getElementById("mockDate").value || getTodayISO(0);
+      const bio = parseInt(document.getElementById("mockBio").value, 10);
+      const chem = parseInt(document.getElementById("mockChem").value, 10);
+      const phy = parseInt(document.getElementById("mockPhy").value, 10);
+      const note = document.getElementById("mockNote").value.trim();
+
+      if (!name || Number.isNaN(bio) || Number.isNaN(chem) || Number.isNaN(phy)) {
+        showToast("Fill test name and all 3 subject scores.");
+        return;
+      }
+
+      const total = bio + chem + phy;
+      state.mocks.unshift({
+        id: String(Date.now()) + "-m" + Math.random().toString(36).slice(2, 5),
+        name,
+        date,
+        bio,
+        chem,
+        phy,
+        total,
+        note
+      });
+
+      saveState();
+      renderMocks();
+      renderDashboard();
+
+      document.getElementById("mockName").value = "";
+      document.getElementById("mockBio").value = "";
+      document.getElementById("mockChem").value = "";
+      document.getElementById("mockPhy").value = "";
+      document.getElementById("mockNote").value = "";
+      updateMockLiveTotal();
+      showToast(`Saved mock test: ${total}/720!`);
+    });
+
+    document.getElementById("mockList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mock-del");
+      if (!btn) return;
+      state.mocks = state.mocks.filter((m) => m.id !== btn.dataset.id);
+      saveState();
+      renderMocks();
+      renderDashboard();
+      showToast("Mock test deleted.");
+    });
+
+    // NCERT Syllabus events
+    document.querySelectorAll(".ncert-filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ncertFilter = btn.dataset.subj;
+        document.querySelectorAll(".ncert-filter-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNcert();
+        renderReadiness720();
+      });
+    });
+
+    document.getElementById("ncertSearch").addEventListener("input", (e) => {
+      ncertSearchQuery = e.target.value.trim();
+      renderNcert();
+    });
+
+    document.getElementById("ncertList").addEventListener("change", (e) => {
+      const cb = e.target.closest(".ncert-cb");
+      if (!cb) return;
+      const item = state.ncert.find((x) => x.id === cb.dataset.nid);
+      if (!item) return;
+      const before = chapterUnlockedMarks(item);
+      item[cb.dataset.field] = cb.checked;
+      const after = chapterUnlockedMarks(item);
+      const diff = after - before;
+      saveState();
+      renderNcert();
+      if (diff > 0) showToast(`+${diff} marks unlocked in 720 graph!`);
+      else if (diff < 0) showToast(`${diff} marks adjusted in 720 graph.`);
+    });
+
+    document.getElementById("ncertList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ncert-del");
+      if (!btn) return;
+      state.ncert = state.ncert.filter((x) => x.id !== btn.dataset.nid);
+      saveState();
+      renderNcert();
+      showToast("Chapter removed.");
+    });
+
+    document.getElementById("ncertAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("ncertNewName").value.trim();
+      if (!name) return;
+      state.ncert.push({
+        id: "nc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 4),
+        subject: ncertFilter,
+        name,
+        read: false,
+        pyq: false,
+        rev: false
+      });
+      saveState();
+      renderNcert();
+      document.getElementById("ncertNewName").value = "";
+      showToast(`Added to ${ncertFilter} checklist!`);
+    });
+
+    // Home Screen & Backup Modal events
+    const installModal = document.getElementById("installModal");
+    document.getElementById("openInstallBtn").addEventListener("click", () => {
+      installModal.classList.add("open");
+    });
+    document.getElementById("closeInstallBtn").addEventListener("click", () => {
+      installModal.classList.remove("open");
+    });
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) installModal.classList.remove("open");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `neet-tracker-backup-${getTodayISO(0)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded!");
+    });
+
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid");
+          state = {
+            examDate: typeof parsed.examDate === "string" ? parsed.examDate : "2027-05-02",
+            isCustomDate: Boolean(parsed.isCustomDate),
+            dailyGoalHours: typeof parsed.dailyGoalHours === "number" ? parsed.dailyGoalHours : 14,
+            darkMode: Boolean(parsed.darkMode),
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+            chapters: Array.isArray(parsed.chapters) ? parsed.chapters : [],
+            mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
+            planDate: getTodayISO(0),
+            planVersion: parsed.planVersion || "8am_2am",
+            planDone: parsed.planDone && typeof parsed.planDone === "object" ? parsed.planDone : {},
+            remindersVersion: parsed.remindersVersion || "8am_2am",
+            reminders: Array.isArray(parsed.reminders) ? parsed.reminders : DEFAULT_REMINDERS.map((r) => ({ ...r })),
+            books: Array.isArray(parsed.books) && parsed.books.length > 0 ? parsed.books : DEFAULT_BOOKS.map((b) => ({ ...b })),
+            ncert: Array.isArray(parsed.ncert) && parsed.ncert.length > 0 ? parsed.ncert : buildDefaultNcertList(),
+            deadlineStatus: parsed.deadlineStatus && typeof parsed.deadlineStatus === "object" ? parsed.deadlineStatus : {},
+            customDeadlines: Array.isArray(parsed.customDeadlines) ? parsed.customDeadlines : []
+          };
+          saveState();
+          applyTheme();
+          renderDateHeader();
+          updateCountdown();
+          renderDashboard();
+          renderPlan();
+          renderBooks();
+          renderReminders();
+          renderDeadlines();
+          renderNotebook();
+          renderMocks();
+          renderNcert();
+          installModal.classList.remove("open");
+          showToast("Backup restored!");
+        } catch (err) {
+          showToast("Invalid backup file.");
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    // --- Init ---
+    applyTheme();
+    document.getElementById("mockDate").value = getTodayISO(0);
+    document.getElementById("dlCustomDate").value = getTodayISO(0);
+    renderDateHeader();
+    updateCountdown();
+    renderDashboard();
+    renderTimer();
+    renderPlan();
+    renderBooks();
+    updateNotifStatus();
+    renderReminders();
+    renderDeadlines();
+    renderNotebook();
+    renderMocks();
+    renderNcert();
+
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(updateCountdown, 1000);
+
+    if (reminderInterval) clearInterval(reminderInterval);
+    reminderInterval = setInterval(checkReminders, 15000);
+  </script>
+</body>
+</html>
+```
